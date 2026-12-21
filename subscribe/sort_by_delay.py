@@ -19,6 +19,8 @@ API = "127.0.0.1:9091"
 TEST_URL = "https://www.gstatic.com/generate_204"
 TOP_N = int(os.getenv("TOP_N", "100"))
 TIMEOUT_MS = int(os.getenv("DELAY_TIMEOUT_MS", "3000"))
+AUTO_GROUP = "自动测速"
+MANUAL_GROUP = "手动选择"
 
 SS_CIPHERS = {
     "aes-128-gcm", "aes-192-gcm", "aes-256-gcm", "aes-128-cfb",
@@ -103,7 +105,7 @@ def unsafe_reason(proxy):
 
 def sanitize(proxies):
     kept, reasons = [], collections.Counter()
-    seen_names = set()
+    seen_names = {AUTO_GROUP, MANUAL_GROUP}
     for proxy in proxies:
         reason = unsafe_reason(proxy)
         if reason:
@@ -170,8 +172,31 @@ def load_yaml(path):
         return yaml.load(f, Loader=Loader) or {}
 
 
+def build_groups(proxies):
+    names = [str(p["name"]) for p in proxies]
+    auto_members = names if names else ["DIRECT"]
+    groups = [
+        {
+            "name": MANUAL_GROUP,
+            "type": "select",
+            "proxies": [AUTO_GROUP] + names,
+        },
+        {
+            "name": AUTO_GROUP,
+            "type": "url-test",
+            "proxies": auto_members,
+            "url": TEST_URL,
+            "interval": 300,
+            "tolerance": 50,
+            "lazy": True,
+        },
+    ]
+    return groups, ["MATCH,{}".format(MANUAL_GROUP)]
+
+
 def write_output(path, data, proxies):
     data["proxies"] = proxies
+    data["proxy-groups"], data["rules"] = build_groups(proxies)
     with open(path, "w", encoding="utf8") as f:
         yaml.dump(data, f, allow_unicode=True, sort_keys=False)
     print("sort_by_delay: wrote {} proxies to {}".format(len(proxies), path))
@@ -194,7 +219,8 @@ def main():
     data = load_yaml(path)
     proxies = data.get("proxies") or []
     if not proxies:
-        print("sort_by_delay: no proxies, nothing to do")
+        print("sort_by_delay: no proxies, writing empty list with groups")
+        write_output(path, data, [])
         return
     proxies, dropped = sanitize(proxies)
     if dropped:
@@ -208,6 +234,7 @@ def main():
     binary = os.path.join(repo_root, "clash", "clash-linux-amd")
     if not os.path.exists(binary):
         print("sort_by_delay: mihomo binary not found, leaving file unchanged")
+        write_output(path, data, proxies[:TOP_N])
         return
     os.chmod(binary, 0o755)
     names = [str(p.get("name", "")) for p in proxies]
@@ -246,8 +273,7 @@ def main():
                           "(exit={}), leaving order unchanged".format(
                               proc.poll()))
                     print_log_tail(log_path)
-                    if dropped:
-                        write_output(path, data, proxies[:TOP_N])
+                    write_output(path, data, proxies[:TOP_N])
                     return
                 with concurrent.futures.ThreadPoolExecutor(max_workers=32) as ex:
                     results = list(ex.map(measure, names))
@@ -272,12 +298,9 @@ def main():
     if failures:
         print("sort_by_delay: failure reasons: {}".format(dict(failures)))
     if not measured:
-        if dropped:
-            print("sort_by_delay: no successful measurement, "
-                  "writing sanitized list in original order")
-            write_output(path, data, proxies[:TOP_N])
-        else:
-            print("sort_by_delay: no successful measurement, leaving file unchanged")
+        print("sort_by_delay: no successful measurement, "
+              "writing sanitized list in original order")
+        write_output(path, data, proxies[:TOP_N])
         return
     out = []
     for delay, proxy in measured:
