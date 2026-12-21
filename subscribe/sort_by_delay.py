@@ -1,20 +1,15 @@
 #!/usr/bin/env python3
-"""Post-process output/clash.yaml: measure each alive proxy's delay with the
-bundled mihomo binary, sort fastest first, prefix names with [NNNms], and
-keep at most TOP_N proxies. Proxies that fail the re-test go last (they
-already passed the main alive check, so they are not dropped outright
-unless the TOP_N cap cuts them).
-
-Usage: python subscribe/sort_by_delay.py [output/clash.yaml]
-Env: TOP_N (default 100), DELAY_TIMEOUT_MS (default 3000)
-"""
+import base64
+import collections
 import concurrent.futures
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -25,6 +20,126 @@ TEST_URL = "https://www.gstatic.com/generate_204"
 TOP_N = int(os.getenv("TOP_N", "100"))
 TIMEOUT_MS = int(os.getenv("DELAY_TIMEOUT_MS", "3000"))
 
+SS_CIPHERS = {
+    "aes-128-gcm", "aes-192-gcm", "aes-256-gcm", "aes-128-cfb",
+    "aes-192-cfb", "aes-256-cfb", "aes-128-ctr", "aes-192-ctr",
+    "aes-256-ctr", "rc4-md5", "chacha20-ietf", "xchacha20",
+    "chacha20-ietf-poly1305", "xchacha20-ietf-poly1305",
+    "2022-blake3-aes-128-gcm", "2022-blake3-aes-256-gcm",
+    "2022-blake3-chacha20-poly1305", "aes-128-ccm", "aes-192-ccm",
+    "aes-256-ccm", "aes-128-gcm-siv", "aes-256-gcm-siv", "chacha20",
+    "chacha8-ietf-poly1305", "xchacha8-ietf-poly1305", "lea-128-gcm",
+    "lea-192-gcm", "lea-256-gcm", "rabbit128-poly1305", "aegis-128l",
+    "aegis-256", "aez-384", "deoxys-ii-256-128", "none",
+}
+VMESS_CIPHERS = {"auto", "aes-128-gcm", "chacha20-poly1305", "none", "zero"}
+KNOWN_TYPES = {
+    "anytls", "direct", "dns", "reject", "rematch", "http", "socks5",
+    "hysteria", "hysteria2", "mieru", "easytier", "tailscale",
+    "zerotier", "tuic", "shadowquic", "ss", "ssr", "snell", "ssh",
+    "sudoku", "trojan", "trusttunnel", "gost-relay", "vless", "vmess",
+    "wireguard", "openvpn", "masque",
+}
+
+
+def unsafe_reason(proxy):
+    if not isinstance(proxy, dict):
+        return "not-a-dict"
+    if not str(proxy.get("name", "")).strip():
+        return "no-name"
+    if not str(proxy.get("type", "")).strip():
+        return "no-type"
+    if not str(proxy.get("server", "")).strip():
+        return "no-server"
+    try:
+        if not 0 < int(proxy.get("port")) <= 65535:
+            return "bad-port"
+    except (TypeError, ValueError):
+        return "bad-port"
+    if proxy.get("encryption", "") not in ("", None, "none"):
+        return "vless-encryption"
+    ptype = str(proxy.get("type", "")).strip().lower()
+    if ptype not in KNOWN_TYPES:
+        return "unknown-type"
+    if ptype == "ss" and proxy.get("cipher") not in SS_CIPHERS:
+        return "bad-ss-cipher"
+    if ptype == "vmess" and proxy.get("cipher") not in VMESS_CIPHERS:
+        return "bad-vmess-cipher"
+    flow = proxy.get("flow", "")
+    if flow:
+        if str(flow)[:16] == "xtls-rprx-vision":
+            proxy["flow"] = "xtls-rprx-vision"
+        else:
+            return "bad-flow"
+    reality = proxy.get("reality-opts")
+    if reality is not None:
+        if not isinstance(reality, dict):
+            return "bad-reality-opts"
+        public_key = str(reality.get("public-key", "")).strip()
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", public_key or ""):
+            return "bad-reality-public-key"
+        try:
+            decoded = base64.urlsafe_b64decode(
+                public_key + "=" * (-len(public_key) % 4))
+        except Exception:
+            return "bad-reality-public-key"
+        if len(decoded) != 32:
+            return "bad-reality-public-key"
+        short_id = reality.get("short-id", "")
+        if short_id not in ("", None):
+            try:
+                if len(bytes.fromhex(str(short_id))) > 8:
+                    return "bad-reality-short-id"
+            except ValueError:
+                return "bad-reality-short-id"
+    fingerprint = proxy.get("fingerprint")
+    if fingerprint not in (None, ""):
+        cleaned = str(fingerprint).replace(":", "").strip().lower()
+        if not re.fullmatch(r"[0-9a-f]{64}", cleaned):
+            return "bad-fingerprint"
+        proxy["fingerprint"] = cleaned
+    return None
+
+
+def sanitize(proxies):
+    kept, reasons = [], collections.Counter()
+    seen_names = set()
+    for proxy in proxies:
+        reason = unsafe_reason(proxy)
+        if reason:
+            reasons[reason] += 1
+            continue
+        name = str(proxy["name"])
+        if name in seen_names:
+            suffix = 2
+            while "{}-{}".format(name, suffix) in seen_names:
+                suffix += 1
+            proxy = dict(proxy)
+            proxy["name"] = "{}-{}".format(name, suffix)
+            name = proxy["name"]
+        seen_names.add(name)
+        kept.append(proxy)
+    return kept, reasons
+
+
+def categorize(message):
+    text = str(message).lower()
+    if "timeout" in text or "deadline" in text:
+        return "timeout"
+    if "no such host" in text or "dns" in text or "name resolution" in text:
+        return "dns"
+    if "connection refused" in text:
+        return "refused"
+    if "certificate" in text or "tls" in text or "handshake" in text:
+        return "tls"
+    if "reset" in text or "eof" in text or "broken pipe" in text:
+        return "reset/eof"
+    if "i/o" in text or "dial" in text or "connect" in text:
+        return "connect"
+    if "delay test" in text:
+        return "delay-test-error"
+    return "other"
+
 
 def measure(name):
     url = "http://{}/proxies/{}/delay?timeout={}&url={}".format(
@@ -33,19 +148,45 @@ def measure(name):
     try:
         with urllib.request.urlopen(url, timeout=TIMEOUT_MS / 1000 + 5) as r:
             delay = json.loads(r.read()).get("delay", -1)
-        return delay if isinstance(delay, int) and delay > 0 else None
-    except Exception:
-        return None
+        if isinstance(delay, int) and delay > 0:
+            return delay, None
+        return None, "no-delay"
+    except urllib.error.HTTPError as e:
+        try:
+            message = json.loads(e.read()).get("message", "")
+        except Exception:
+            message = ""
+        return None, categorize(message) if message else "http-{}".format(e.code)
+    except Exception as e:
+        return None, categorize(e)
 
 
 def load_yaml(path):
-    # aggregator output may contain !<str> tags (quoted numeric passwords)
     class Loader(yaml.SafeLoader):
         pass
     Loader.add_multi_constructor(
         "", lambda loader, suffix, node: loader.construct_scalar(node))
     with open(path, encoding="utf8") as f:
         return yaml.load(f, Loader=Loader) or {}
+
+
+def write_output(path, data, proxies):
+    data["proxies"] = proxies
+    with open(path, "w", encoding="utf8") as f:
+        yaml.dump(data, f, allow_unicode=True, sort_keys=False)
+    print("sort_by_delay: wrote {} proxies to {}".format(len(proxies), path))
+
+
+def print_log_tail(log_path, lines=20):
+    try:
+        with open(log_path, encoding="utf8", errors="replace") as f:
+            tail = f.read().strip().splitlines()[-lines:]
+    except Exception:
+        tail = []
+    if tail:
+        print("sort_by_delay: mihomo output (last {} lines):".format(len(tail)))
+        for line in tail:
+            print("  " + line)
 
 
 def main():
@@ -55,14 +196,20 @@ def main():
     if not proxies:
         print("sort_by_delay: no proxies, nothing to do")
         return
-
+    proxies, dropped = sanitize(proxies)
+    if dropped:
+        print("sort_by_delay: dropped {} unsafe proxies: {}".format(
+            sum(dropped.values()), dict(dropped)))
+    if not proxies:
+        print("sort_by_delay: all proxies unsafe, writing empty list")
+        write_output(path, data, [])
+        return
     repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     binary = os.path.join(repo_root, "clash", "clash-linux-amd")
     if not os.path.exists(binary):
         print("sort_by_delay: mihomo binary not found, leaving file unchanged")
         return
     os.chmod(binary, 0o755)
-
     names = [str(p.get("name", "")) for p in proxies]
     config = {
         "mixed-port": 7891,
@@ -77,25 +224,44 @@ def main():
         cfg_path = os.path.join(tmp, "config.yaml")
         with open(cfg_path, "w", encoding="utf8") as f:
             yaml.dump(config, f, allow_unicode=True)
-        proc = subprocess.Popen(
-            [binary, "-d", tmp, "-f", cfg_path],
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        try:
-            for _ in range(50):
-                try:
-                    urllib.request.urlopen("http://" + API + "/version", timeout=1)
-                    break
-                except Exception:
-                    time.sleep(0.2)
-            with concurrent.futures.ThreadPoolExecutor(max_workers=32) as ex:
-                delays = list(ex.map(measure, names))
-        finally:
-            proc.terminate()
+        log_path = os.path.join(tmp, "mihomo.log")
+        with open(log_path, "wb") as log:
+            proc = subprocess.Popen(
+                [binary, "-d", tmp, "-f", cfg_path],
+                stdout=log, stderr=subprocess.STDOUT)
             try:
-                proc.wait(timeout=5)
-            except Exception:
-                proc.kill()
-
+                ready = False
+                for _ in range(50):
+                    if proc.poll() is not None:
+                        break
+                    try:
+                        urllib.request.urlopen(
+                            "http://" + API + "/version", timeout=1)
+                        ready = True
+                        break
+                    except Exception:
+                        time.sleep(0.2)
+                if not ready:
+                    print("sort_by_delay: mihomo failed to start "
+                          "(exit={}), leaving order unchanged".format(
+                              proc.poll()))
+                    print_log_tail(log_path)
+                    if dropped:
+                        write_output(path, data, proxies[:TOP_N])
+                    return
+                with concurrent.futures.ThreadPoolExecutor(max_workers=32) as ex:
+                    results = list(ex.map(measure, names))
+            finally:
+                proc.terminate()
+                try:
+                    proc.wait(timeout=5)
+                except Exception:
+                    proc.kill()
+            if not any(delay is not None for delay, _ in results):
+                print_log_tail(log_path)
+    delays = [delay for delay, _ in results]
+    failures = collections.Counter(
+        category for delay, category in results if delay is None)
     measured = [(d, p) for d, p in zip(delays, proxies) if d is not None]
     failed = [p for d, p in zip(delays, proxies) if d is None]
     measured.sort(key=lambda x: x[0])
@@ -103,21 +269,23 @@ def main():
         len(measured), len(failed),
         measured[0][0] if measured else -1,
         measured[-1][0] if measured else -1))
+    if failures:
+        print("sort_by_delay: failure reasons: {}".format(dict(failures)))
     if not measured:
-        print("sort_by_delay: no successful measurement, leaving file unchanged")
+        if dropped:
+            print("sort_by_delay: no successful measurement, "
+                  "writing sanitized list in original order")
+            write_output(path, data, proxies[:TOP_N])
+        else:
+            print("sort_by_delay: no successful measurement, leaving file unchanged")
         return
-
     out = []
     for delay, proxy in measured:
         proxy = dict(proxy)
         proxy["name"] = "[{}ms] {}".format(delay, proxy.get("name", ""))
         out.append(proxy)
     out.extend(failed)
-    out = out[:TOP_N]
-    data["proxies"] = out
-    with open(path, "w", encoding="utf8") as f:
-        yaml.dump(data, f, allow_unicode=True, sort_keys=False)
-    print("sort_by_delay: wrote {} proxies to {}".format(len(out), path))
+    write_output(path, data, out[:TOP_N])
 
 
 if __name__ == "__main__":
