@@ -1,5 +1,5 @@
 proxies:
-- name: '[346ms] 🇬🇧 GB 21'
+- name: '[325ms] 🇬🇧 GB 21'
   server: 57.129.131.200
   port: 4443
   type: vless
@@ -7,7 +7,23 @@ proxies:
   tls: false
   network: tcp
   udp: true
-- name: '[377ms] 159.195.207.238 49313'
+- name: '[337ms] DECOY222 D-X39A-92ED'
+  server: 188.114.99.0
+  port: 443
+  type: vless
+  uuid: b1671405-ffaa-4aed-811b-40855d3be66a
+  tls: true
+  alpn:
+  - h2
+  servername: usa.fortunate.de5.net
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: usa.fortunate.de5.net
+    mode: packet-up
+  udp: true
+- name: '[398ms] 159.195.207.238 49313'
   server: 159.195.207.238
   port: 49313
   type: vless
@@ -15,24 +31,14 @@ proxies:
   tls: false
   network: tcp
   udp: true
-- name: '[506ms] 🇬🇧 GB 27'
+- name: '[495ms] 🇬🇧 GB 27'
   server: 217.217.222.230
   port: 20003
   type: trojan
   password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
   sni: hk.catxstar.com
   udp: true
-- name: '[516ms] 🇫🇷 FR 14'
-  server: 152.228.162.19
-  port: 80
-  type: vless
-  uuid: 25f86cb1-2140-4085-abcb-c3a0ea7a4be0
-  tls: false
-  network: ws
-  ws-opts:
-    path: /vless/
-  udp: true
-- name: '[580ms] 🇳🇱 NL'
+- name: '[496ms] 🇳🇱 NL'
   server: 146.103.102.187
   port: 443
   type: hysteria2
@@ -40,7 +46,7 @@ proxies:
   auth: 9acefc01-f649-42f8-a09e-9d62414f140b
   sni: docs.blog-forme.ru
   udp: true
-- name: '[596ms] 2087-1H'
+- name: '[547ms] 2087-1G'
   server: r4rer3.iddns.ir
   port: 2087
   type: vless
@@ -50,7 +56,18 @@ proxies:
   - h2
   network: tcp
   udp: true
-- name: '[612ms] 2087-1I'
+- name: '[624ms] BY'
+  server: 185.66.68.201
+  port: 8080
+  type: vless
+  uuid: 669b15b9-a618-47a6-ab0b-6210767ba6fd
+  tls: false
+  network: xhttp
+  xhttp-opts:
+    path: /
+    mode: auto
+  udp: true
+- name: '[642ms] 2087-1H'
   server: yutrtgb.localip.ir
   port: 2087
   type: vless
@@ -60,7 +77,21 @@ proxies:
   - h2
   network: tcp
   udp: true
-- name: '[657ms] 2087-1G'
+- name: '[647ms] 🇩🇪 DE 43'
+  server: 91.107.188.129
+  port: 2083
+  type: vless
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  tls: true
+  servername: site.check-looks.space
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+  udp: true
+- name: '[717ms] 2087-1F'
   server: wdefrer.iddns.ir
   port: 2087
   type: vless
@@ -68,21 +99,7 @@ proxies:
   tls: true
   network: tcp
   udp: true
-- name: '[693ms] FI 2'
-  server: 196.196.203.58
-  port: 443
-  type: vless
-  uuid: a7db48c8-f072-4dac-ac17-32eb6f04d11d
-  tls: true
-  servername: a7db48c8.adhara.sarl
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /
-    host: a7db48c8.adhara.sarl
-    mode: auto
-  udp: true
-- name: '[733ms] ALIREWA-28'
+- name: '[804ms] ALIREWA-28'
   server: 46.62.152.237
   port: 8009
   type: vless
@@ -92,48 +109,7 @@ proxies:
   client-fingerprint: edge
   network: tcp
   udp: true
-- name: '[771ms] ALIREWA-414'
-  server: 150.95.109.109
-  port: 2086
-  type: vless
-  uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
-  tls: false
-  network: tcp
-  udp: true
-- name: '[821ms] 🇺🇸 US 256'
-  server: 188.114.99.137
-  port: 2083
-  type: vless
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  tls: true
-  servername: site.check-looks.space
-  client-fingerprint: qq
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-  udp: true
-- name: '[830ms] 🇩🇪 CNTCAF GERMANY'
-  server: static.237.152.62.46.clients.your-server.de
-  port: 8009
-  type: vless
-  uuid: d5d738da-85e7-5ed0-fad0-491488c77ccf
-  tls: true
-  servername: hy.cksurge.ir
-  network: tcp
-  udp: true
-- name: '[834ms] ALIREWA-433'
-  server: 152.69.226.63
-  port: 25555
-  type: vless
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
-  udp: true
-- name: '[849ms] 🇸🇬 SG 9'
+- name: '[857ms] 🇸🇬 SG 9'
   server: 66.90.116.144
   port: 443
   type: hysteria2
@@ -141,7 +117,7 @@ proxies:
   auth: ff7af332-575f-4078-b4cc-0c6945a90fa6
   sni: app.streamru30.net
   udp: true
-- name: '[863ms] 🇨🇦 CA 17'
+- name: '[872ms] 🇨🇦 CA 17'
   server: 188.114.97.6
   port: 2083
   type: vless
@@ -155,7 +131,121 @@ proxies:
     headers:
       Host: site.check-looks.space
   udp: true
-- name: '[971ms] AE'
+- name: '[881ms] ALIREWA-414'
+  server: 150.95.109.109
+  port: 2086
+  type: vless
+  uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
+  tls: false
+  network: tcp
+  udp: true
+- name: '[933ms] 129.159.156.109 50160'
+  server: 129.159.156.109
+  port: 50160
+  type: hysteria2
+  password: f25f19f29ce3fb53a35bf1b35b452a43
+  auth: f25f19f29ce3fb53a35bf1b35b452a43
+  skip-cert-verify: true
+  udp: true
+- name: '[940ms] 🇩🇪 CNTCAF GERMANY'
+  server: static.237.152.62.46.clients.your-server.de
+  port: 8009
+  type: vless
+  uuid: d5d738da-85e7-5ed0-fad0-491488c77ccf
+  tls: true
+  servername: hy.cksurge.ir
+  network: tcp
+  udp: true
+- name: '[945ms] 🇺🇸 US 256'
+  server: 188.114.99.137
+  port: 2083
+  type: vless
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  tls: true
+  servername: site.check-looks.space
+  client-fingerprint: qq
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+  udp: true
+- name: '[950ms] ALIREWA-162'
+  server: sclass-c2.catcat321.com
+  port: 20003
+  type: trojan
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  sni: hk.catxstar.com
+  udp: true
+- name: '[969ms] 🇸🇬 SG 14'
+  server: 34.142.148.208
+  port: 443
+  type: trojan
+  password: '123456'
+  sni: sg.ctt25.uk
+  udp: true
+- name: '[1000ms] FI 2'
+  server: 196.196.203.58
+  port: 443
+  type: vless
+  uuid: a7db48c8-f072-4dac-ac17-32eb6f04d11d
+  tls: true
+  servername: a7db48c8.adhara.sarl
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /
+    host: a7db48c8.adhara.sarl
+    mode: auto
+  udp: true
+- name: '[1003ms] ALIREWA-433'
+  server: 152.69.226.63
+  port: 25555
+  type: vless
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  tls: false
+  network: ws
+  ws-opts:
+    path: /
+  udp: true
+- name: '[1042ms] 🇺🇸 US 265'
+  server: aisplay.ais.co.th
+  port: 80
+  type: vless
+  uuid: 12a4595e-70f1-4bbe-8ae8-eae3363c4891
+  tls: false
+  network: ws
+  ws-opts:
+    path: /ggf
+    headers:
+      Host: dz1wsoabehhmc.cloudfront.net
+  udp: true
+- name: '[1049ms] 🇺🇸 US 261'
+  server: aisplay.ais.co.th
+  port: 80
+  type: vless
+  uuid: 376a3c7f-f765-403d-ab16-b8ff7fed1f1a
+  tls: false
+  network: ws
+  ws-opts:
+    path: /yay
+    headers:
+      Host: d37bawnvqx75hf.cloudfront.net
+  udp: true
+- name: '[1456ms] ALIREWA-410'
+  server: 38.107.234.57
+  port: 8443
+  type: vless
+  uuid: 2424febb-43cb-488d-bdd1-401e923c8e48
+  tls: true
+  servername: 3h-kazakhstan1.09vpn.com
+  network: ws
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: 3h-kazakhstan1.09vpn.com
+  udp: true
+- name: '[1974ms] AE'
   server: 95.174.68.188
   port: 14430
   type: vless
@@ -168,103 +258,157 @@ proxies:
     headers:
       Host: 95.174.68.188
   udp: true
-- name: '[1013ms] 🇸🇬 SG 14'
-  server: 34.142.148.208
-  port: 443
-  type: trojan
-  password: '123456'
-  sni: sg.ctt25.uk
-  udp: true
-- name: '[1068ms] ALIREWA-162'
-  server: sclass-c2.catcat321.com
-  port: 20003
-  type: trojan
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  sni: hk.catxstar.com
-  udp: true
-- name: '[1192ms] 🇺🇸 US 261'
-  server: aisplay.ais.co.th
+- name: '[2067ms] 🇫🇷 FR 23'
+  server: ov-france1.09vpn.com
   port: 80
   type: vless
-  uuid: 376a3c7f-f765-403d-ab16-b8ff7fed1f1a
+  uuid: f5c47e9c-914a-4a91-a81e-a5a77bc10fc1
   tls: false
   network: ws
   ws-opts:
-    path: /yay
+    path: /vless/
     headers:
-      Host: d37bawnvqx75hf.cloudfront.net
+      Host: ov-france1.09vpn.com
   udp: true
-- name: '[1395ms] BY'
-  server: 185.66.68.201
-  port: 8080
+- name: 🇺🇸 US 264
+  server: 104.21.13.111
+  port: 443
   type: vless
-  uuid: 669b15b9-a618-47a6-ab0b-6210767ba6fd
-  tls: false
+  uuid: bcdd0a94-5ddc-4c68-b947-0ba4a64ee4e8
+  tls: true
+  servername: proxy.csctvawtfagent.com
+  client-fingerprint: unsafe
   network: xhttp
   xhttp-opts:
-    path: /
+    path: /vless-sv
+    host: proxy.csctvawtfagent.com
     mode: auto
   udp: true
-- name: '[1788ms] 129.159.156.109 50160'
-  server: 129.159.156.109
-  port: 50160
-  type: hysteria2
-  password: f25f19f29ce3fb53a35bf1b35b452a43
-  auth: f25f19f29ce3fb53a35bf1b35b452a43
-  skip-cert-verify: true
+- name: ALIREWA-85
+  server: 172.67.74.177
+  port: 8443
+  type: vless
+  uuid: 75689fde-9424-4005-aece-5718bb202b8a
+  tls: true
+  servername: lfk45ky1.zibayeman.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: lfk45ky1.zibayeman.com
+  udp: true
+- name: 🇺🇸 US 248
+  server: cf.meiqiu816.top
+  port: 2083
+  type: vless
+  uuid: cf9b375b-0eff-4762-b312-1ed73c051940
+  tls: true
+  servername: cf.meiqiu816.top
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /cfws
+    headers:
+      Host: cf.meiqiu816.top
+  udp: true
+- name: DECOY222 U-DKX4-C2FE
+  server: 188.114.99.0
+  port: 443
+  type: vless
+  uuid: bcdd0a94-5ddc-4c68-b947-0ba4a64ee4e8
+  tls: true
+  servername: proxy.csctvawtfagent.com
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /vless-sv
+    host: proxy.csctvawtfagent.com
+    mode: auto
+  udp: true
+- name: CNTCAF CZECHIA
+  server: 81.163.22.114
+  port: 443
+  type: vless
+  uuid: 00000000-0000-0001-0000-000000000000
+  tls: true
+  alpn:
+  - h2
+  - http/1.1
+  servername: oecxdhvdfbmwptoldi.fcloudservices.lat
+  client-fingerprint: chrome
+  network: tcp
   udp: true
 proxy-groups:
 - name: 手动选择
   type: select
   proxies:
   - 自动测速
-  - '[346ms] 🇬🇧 GB 21'
-  - '[377ms] 159.195.207.238 49313'
-  - '[506ms] 🇬🇧 GB 27'
-  - '[516ms] 🇫🇷 FR 14'
-  - '[580ms] 🇳🇱 NL'
-  - '[596ms] 2087-1H'
-  - '[612ms] 2087-1I'
-  - '[657ms] 2087-1G'
-  - '[693ms] FI 2'
-  - '[733ms] ALIREWA-28'
-  - '[771ms] ALIREWA-414'
-  - '[821ms] 🇺🇸 US 256'
-  - '[830ms] 🇩🇪 CNTCAF GERMANY'
-  - '[834ms] ALIREWA-433'
-  - '[849ms] 🇸🇬 SG 9'
-  - '[863ms] 🇨🇦 CA 17'
-  - '[971ms] AE'
-  - '[1013ms] 🇸🇬 SG 14'
-  - '[1068ms] ALIREWA-162'
-  - '[1192ms] 🇺🇸 US 261'
-  - '[1395ms] BY'
-  - '[1788ms] 129.159.156.109 50160'
+  - '[325ms] 🇬🇧 GB 21'
+  - '[337ms] DECOY222 D-X39A-92ED'
+  - '[398ms] 159.195.207.238 49313'
+  - '[495ms] 🇬🇧 GB 27'
+  - '[496ms] 🇳🇱 NL'
+  - '[547ms] 2087-1G'
+  - '[624ms] BY'
+  - '[642ms] 2087-1H'
+  - '[647ms] 🇩🇪 DE 43'
+  - '[717ms] 2087-1F'
+  - '[804ms] ALIREWA-28'
+  - '[857ms] 🇸🇬 SG 9'
+  - '[872ms] 🇨🇦 CA 17'
+  - '[881ms] ALIREWA-414'
+  - '[933ms] 129.159.156.109 50160'
+  - '[940ms] 🇩🇪 CNTCAF GERMANY'
+  - '[945ms] 🇺🇸 US 256'
+  - '[950ms] ALIREWA-162'
+  - '[969ms] 🇸🇬 SG 14'
+  - '[1000ms] FI 2'
+  - '[1003ms] ALIREWA-433'
+  - '[1042ms] 🇺🇸 US 265'
+  - '[1049ms] 🇺🇸 US 261'
+  - '[1456ms] ALIREWA-410'
+  - '[1974ms] AE'
+  - '[2067ms] 🇫🇷 FR 23'
+  - 🇺🇸 US 264
+  - ALIREWA-85
+  - 🇺🇸 US 248
+  - DECOY222 U-DKX4-C2FE
+  - CNTCAF CZECHIA
 - name: 自动测速
   type: url-test
   proxies:
-  - '[346ms] 🇬🇧 GB 21'
-  - '[377ms] 159.195.207.238 49313'
-  - '[506ms] 🇬🇧 GB 27'
-  - '[516ms] 🇫🇷 FR 14'
-  - '[580ms] 🇳🇱 NL'
-  - '[596ms] 2087-1H'
-  - '[612ms] 2087-1I'
-  - '[657ms] 2087-1G'
-  - '[693ms] FI 2'
-  - '[733ms] ALIREWA-28'
-  - '[771ms] ALIREWA-414'
-  - '[821ms] 🇺🇸 US 256'
-  - '[830ms] 🇩🇪 CNTCAF GERMANY'
-  - '[834ms] ALIREWA-433'
-  - '[849ms] 🇸🇬 SG 9'
-  - '[863ms] 🇨🇦 CA 17'
-  - '[971ms] AE'
-  - '[1013ms] 🇸🇬 SG 14'
-  - '[1068ms] ALIREWA-162'
-  - '[1192ms] 🇺🇸 US 261'
-  - '[1395ms] BY'
-  - '[1788ms] 129.159.156.109 50160'
+  - '[325ms] 🇬🇧 GB 21'
+  - '[337ms] DECOY222 D-X39A-92ED'
+  - '[398ms] 159.195.207.238 49313'
+  - '[495ms] 🇬🇧 GB 27'
+  - '[496ms] 🇳🇱 NL'
+  - '[547ms] 2087-1G'
+  - '[624ms] BY'
+  - '[642ms] 2087-1H'
+  - '[647ms] 🇩🇪 DE 43'
+  - '[717ms] 2087-1F'
+  - '[804ms] ALIREWA-28'
+  - '[857ms] 🇸🇬 SG 9'
+  - '[872ms] 🇨🇦 CA 17'
+  - '[881ms] ALIREWA-414'
+  - '[933ms] 129.159.156.109 50160'
+  - '[940ms] 🇩🇪 CNTCAF GERMANY'
+  - '[945ms] 🇺🇸 US 256'
+  - '[950ms] ALIREWA-162'
+  - '[969ms] 🇸🇬 SG 14'
+  - '[1000ms] FI 2'
+  - '[1003ms] ALIREWA-433'
+  - '[1042ms] 🇺🇸 US 265'
+  - '[1049ms] 🇺🇸 US 261'
+  - '[1456ms] ALIREWA-410'
+  - '[1974ms] AE'
+  - '[2067ms] 🇫🇷 FR 23'
+  - 🇺🇸 US 264
+  - ALIREWA-85
+  - 🇺🇸 US 248
+  - DECOY222 U-DKX4-C2FE
+  - CNTCAF CZECHIA
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
