@@ -40,7 +40,11 @@ jobs:
         run: pip3 install -r requirements.txt
 
       - name: Process
-        run: python -u subscribe/process.py -s subscribe/config.json --overwrite --no-skip-alive-check -i
+        run: python -u subscribe/process.py -s subscribe/config.json --overwrite --no-skip-alive-check -i -t 3000 -n 128
+
+      - name: Sort by delay
+        continue-on-error: true
+        run: python -u subscribe/sort_by_delay.py output/clash.yaml
 
       - name: Show output stats
         run: |
