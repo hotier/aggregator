@@ -18,7 +18,7 @@ import executable
 import utils
 import yaml
 from logger import logger
-from outbound import QuotedStr, endpoint_key, proxy_exists, quoted_scalar
+from outbound import QuotedStr, endpoint_key, proxy_exists, quoted_scalar, verify
 
 CTX = ssl.create_default_context()
 CTX.check_hostname = False
@@ -54,6 +54,16 @@ def generate_config(path: str, proxies: list[dict[str, object]], filename: str) 
     return config.get("proxies", [])
 
 
+def _mihomo_safe(item: dict[str, object]) -> bool:
+    encryption = item.get("encryption", "")
+    if encryption not in ("", None, "none"):
+        return False
+    try:
+        return verify(item)
+    except Exception:
+        return False
+
+
 def filter_proxies(proxies: list[dict[str, object]]) -> dict[str, object]:
     config = {
         "proxies": [],
@@ -69,6 +79,11 @@ def filter_proxies(proxies: list[dict[str, object]]) -> dict[str, object]:
         ],
         "rules": ["MATCH,🌐 Proxy"],
     }
+
+    total = len(proxies)
+    proxies = [item for item in proxies if isinstance(item, dict) and _mihomo_safe(item)]
+    if len(proxies) != total:
+        logger.info(f"filter_proxies: dropped {total - len(proxies)} unsafe proxies, kept {len(proxies)}")
 
     # 按名字排序方便在节点相同时优先保留名字靠前的
     proxies.sort(key=lambda p: str(p.get("name", "")))
