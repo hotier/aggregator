@@ -1,36 +1,28 @@
 name: Process
+
 on:
   schedule:
-    - cron: "05 03 * * *"
-    - cron: "05 11 * * *"
+    # 23:05 UTC = 07:05 Asia/Shanghai next day
+    - cron: "05 23 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+concurrency:
+  group: process
+  cancel-in-progress: false
+
 env:
-  # time zone
   TZ: Asia/Shanghai
-
-  # network proxy aggregate config
-  SUBSCRIBE_CONF: ${{ secrets.SUBSCRIBE_CONF }}
-
-  # token
-  PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
-
-  # not check connective
-  SKIP_ALIVE_CHECK: ${{ vars.SKIP_ALIVE_CHECK }}
-
-  # skip remark
-  SKIP_REMARK: ${{ vars.SKIP_REMARK }}
-
-  # workflow mode
-  WORKFLOW_MODE: ${{ vars.WORKFLOW_MODE }}
-
-  # include spwcial protocols, such vless hysteria2 and hysteria
-  ENABLE_SPECIAL_PROTOCOLS: ${{ vars.ENABLE_SPECIAL_PROTOCOLS }}
+  LOCAL_BASEDIR: ${{ github.workspace }}/output
+  SKIP_ALIVE_CHECK: "false"
+  ENABLE_SPECIAL_PROTOCOLS: "true"
 
 jobs:
   process:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -48,7 +40,24 @@ jobs:
         run: pip3 install -r requirements.txt
 
       - name: Process
-        run: python -u subscribe/process.py --overwrite
+        run: python -u subscribe/process.py -s subscribe/config.json --overwrite --no-skip-alive-check -i
 
-      - name: Timestamp
-        run: date
+      - name: Show output stats
+        run: |
+          ls -lh output/ || true
+          echo "clash proxies:"
+          grep -c "name:" output/clash.yaml || true
+          echo "v2ray lines:"
+          wc -l output/v2ray.txt || true
+
+      - name: Commit output
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/clash.yaml output/v2ray.txt
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "Update free proxies $(date '+%Y-%m-%d %H:%M %Z')"
+          git push
