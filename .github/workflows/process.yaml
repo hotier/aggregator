@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: process
@@ -51,6 +51,8 @@ jobs:
           # (search/code needs a user token), otherwise fall back to the built-in token.
           # Step-scoped on purpose: checkout, setup-python and pip install must not see it.
           GH_TOKEN: ${{ secrets.GH_TOKEN || github.token }}
+          # Gist storage: token needs the 'gist' scope (fine-grained PATs cannot access Gists).
+          PUSH_TOKEN: ${{ secrets.PUSH_TOKEN || secrets.GH_TOKEN }}
         run: python -u subscribe/process.py -s subscribe/config.json --overwrite --no-skip-alive-check -i -t 5000 -n 128
 
       - name: Verify fresh output
@@ -75,14 +77,9 @@ jobs:
           echo "v2ray subscription:"
           wc -c output/v2ray.txt || true
 
-      - name: Commit output
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add output/clash.yaml output/v2ray.txt
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
-            exit 0
-          fi
-          git commit -m "Update free proxies $(date '+%Y-%m-%d %H:%M %Z')"
-          git push
+      # process.py pushed the unsorted files to the Gist; overwrite them with the
+      # delay-sorted local copies so subscribers get the sorted order too.
+      - name: Push sorted output to Gist
+        env:
+          PUSH_TOKEN: ${{ secrets.PUSH_TOKEN || secrets.GH_TOKEN }}
+        run: python -u subscribe/push_gist_output.py subscribe/config.json

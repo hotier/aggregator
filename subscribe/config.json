@@ -196,19 +196,29 @@
   },
   "sites": [],
   "storage": {
-    "engine": "local",
+    "engine": "gist",
     "items": {
       "crawledproxies": {
-        "file_id": "crawledproxies.txt"
+        "username": "hotier",
+        "gist_id": "b58804959e94576ebe012333988290d1",
+        "filename": "crawledproxies.txt"
       },
       "crawledsubs": {
-        "file_id": "crawledsubs.txt"
+        "username": "hotier",
+        "gist_id": "b58804959e94576ebe012333988290d1",
+        "filename": "crawledsubs.txt"
       },
       "free-clash": {
-        "file_id": "clash.yaml"
+        "username": "hotier",
+        "gist_id": "b58804959e94576ebe012333988290d1",
+        "filename": "clash.yaml",
+        "local": "clash.yaml"
       },
       "free-v2ray": {
-        "file_id": "v2ray.txt"
+        "username": "hotier",
+        "gist_id": "b58804959e94576ebe012333988290d1",
+        "filename": "v2ray.txt",
+        "local": "v2ray.txt"
       }
     }
   }

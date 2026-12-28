@@ -134,3 +134,5 @@ config.yaml
 generate.ini
 config.json
 config.local.json
+# generated subscription outputs (published to GitHub Gist instead)
+output/
