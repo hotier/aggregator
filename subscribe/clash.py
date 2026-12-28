@@ -55,9 +55,8 @@ def generate_config(path: str, proxies: list[dict[str, object]], filename: str) 
 
 
 def _mihomo_safe(item: dict[str, object]) -> bool:
-    encryption = item.get("encryption", "")
-    if encryption not in ("", None, "none"):
-        return False
+    # verify() already validates protocol fields, including VLESS encryption
+    # (mlkem768x25519plus...), which the bundled mihomo (v1.19.x) supports.
     try:
         return verify(item)
     except Exception:
@@ -153,7 +152,11 @@ def check(
 
     # 失败重试间隔：30ms ~ 200ms
     interval = random.randint(30, 200) / 1000
-    targets = [test_url]
+    # 与原版一致：主测试地址 + YouTube 播放器脚本都要连通才算存活
+    targets = [
+        test_url,
+        "https://www.youtube.com/s/player/23010b46/player_ias.vflset/en_US/remote.js",
+    ]
     if strict:
         targets.append(random.choice(DOWNLOAD_URL))
     try:

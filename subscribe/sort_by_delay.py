@@ -17,8 +17,11 @@ import yaml
 
 API = "127.0.0.1:9091"
 TEST_URL = "https://www.gstatic.com/generate_204"
-TOP_N = int(os.getenv("TOP_N", "100"))
+# 0 or negative: keep every proxy (no truncation); set TOP_N env to cap the list
+TOP_N = int(os.getenv("TOP_N", "0"))
 TIMEOUT_MS = int(os.getenv("DELAY_TIMEOUT_MS", "3000"))
+# optional explicit path for the mixed/base64 subscription to reorder alongside clash.yaml
+V2RAY_PATH = os.getenv("V2RAY_PATH", "").strip()
 AUTO_GROUP = "自动测速"
 MANUAL_GROUP = "手动选择"
 
@@ -58,8 +61,6 @@ def unsafe_reason(proxy):
             return "bad-port"
     except (TypeError, ValueError):
         return "bad-port"
-    if proxy.get("encryption", "") not in ("", None, "none"):
-        return "vless-encryption"
     ptype = str(proxy.get("type", "")).strip().lower()
     if ptype not in KNOWN_TYPES:
         return "unknown-type"
@@ -194,12 +195,115 @@ def build_groups(proxies):
     return groups, ["MATCH,{}".format(MANUAL_GROUP)]
 
 
+def trim(items):
+    return items[:TOP_N] if TOP_N > 0 else items
+
+
+def uri_key(uri):
+    """(scheme, server, port, credential) of a share URI, or None if unknown."""
+    try:
+        scheme, _, body = uri.partition("://")
+        scheme = scheme.strip().lower()
+        body = body.split("#", 1)[0]
+        if scheme == "vmess":
+            payload = body.split("?", 1)[0]
+            data = json.loads(
+                base64.b64decode(payload + "=" * (-len(payload) % 4)).decode("utf-8", "replace"))
+            return (
+                scheme,
+                str(data.get("add", "")).strip().lower(),
+                int(data.get("port", 0)),
+                str(data.get("id", "")).strip().lower(),
+            )
+        authhost = body.split("?", 1)[0]
+        if "@" not in authhost:
+            return None
+        cred, hp = authhost.rsplit("@", 1)
+        cred = urllib.parse.unquote(cred)
+        if hp.startswith("["):
+            host, _, port = hp[1:].partition("]:")
+        else:
+            host, _, port = hp.rpartition(":")
+        if scheme in ("vless", "vmess"):
+            cred = cred.lower()
+        return (scheme, host.strip().lower(), int(port), cred)
+    except Exception:
+        return None
+
+
+def proxy_key(proxy):
+    """(type, server, port, credential) of a clash proxy, compatible with uri_key."""
+    kind = str(proxy.get("type", "")).strip().lower()
+    server = str(proxy.get("server", "")).strip().lower()
+    try:
+        port = int(proxy.get("port"))
+    except (TypeError, ValueError):
+        return None
+    if kind in ("vless", "vmess"):
+        cred = str(proxy.get("uuid", "")).lower()
+    elif kind in ("trojan", "hysteria2", "anytls"):
+        cred = str(proxy.get("password", proxy.get("auth", "")))
+    elif kind == "ss":
+        cred = "{}:{}".format(proxy.get("cipher", ""), proxy.get("password", ""))
+    else:
+        cred = ""
+    return (kind, server, port, urllib.parse.unquote(cred))
+
+
+def reorder_v2ray(clash_path, proxies):
+    """Rewrite the base64 mixed subscription in the same (speed-sorted) order as clash.yaml."""
+    v2ray_path = V2RAY_PATH or os.path.join(os.path.dirname(os.path.abspath(clash_path)), "v2ray.txt")
+    if not os.path.exists(v2ray_path):
+        return
+    try:
+        raw = open(v2ray_path, "rb").read().decode("utf-8", "replace").strip()
+        text = base64.b64decode(raw + "=" * (-len(raw) % 4)).decode("utf-8", "replace")
+    except Exception as e:
+        print("sort_by_delay: skip v2ray reorder, cannot decode {}: {}".format(v2ray_path, e))
+        return
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    if not lines:
+        return
+    by_full = collections.defaultdict(collections.deque)
+    by_endpoint = collections.defaultdict(collections.deque)
+    for idx, line in enumerate(lines):
+        key = uri_key(line)
+        if key:
+            by_full[key].append(idx)
+            by_endpoint[key[:3]].append(idx)
+    used, order = set(), []
+    for proxy in proxies:
+        key = proxy_key(proxy)
+        if not key:
+            continue
+        idx = None
+        queue = by_full.get(key)
+        if queue:
+            idx = queue.popleft()
+        if idx is None:
+            queue = by_endpoint.get(key[:3])
+            while queue and idx is None:
+                candidate = queue.popleft()
+                if candidate not in used:
+                    idx = candidate
+        if idx is not None and idx not in used:
+            used.add(idx)
+            order.append(idx)
+    order.extend(i for i in range(len(lines)) if i not in used)
+    payload = ("\n".join(lines[i] for i in order) + "\n").encode("utf-8")
+    with open(v2ray_path, "w", encoding="utf8", newline="\n") as f:
+        f.write(base64.b64encode(payload).decode("ascii"))
+    print("sort_by_delay: reordered {} of {} v2ray lines in {}".format(
+        len(used), len(lines), v2ray_path))
+
+
 def write_output(path, data, proxies):
     data["proxies"] = proxies
     data["proxy-groups"], data["rules"] = build_groups(proxies)
     with open(path, "w", encoding="utf8") as f:
         yaml.dump(data, f, allow_unicode=True, sort_keys=False)
     print("sort_by_delay: wrote {} proxies to {}".format(len(proxies), path))
+    reorder_v2ray(path, proxies)
 
 
 def print_log_tail(log_path, lines=20):
@@ -231,10 +335,16 @@ def main():
         write_output(path, data, [])
         return
     repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    binary = os.path.join(repo_root, "clash", "clash-linux-amd")
+    binname = "clash-linux-amd"
+    try:
+        from executable import which_bin
+        binname = which_bin()[0]
+    except Exception:
+        pass
+    binary = os.path.join(repo_root, "clash", binname)
     if not os.path.exists(binary):
-        print("sort_by_delay: mihomo binary not found, leaving file unchanged")
-        write_output(path, data, proxies[:TOP_N])
+        print("sort_by_delay: mihomo binary not found: {}".format(binary))
+        write_output(path, data, trim(proxies))
         return
     os.chmod(binary, 0o755)
     names = [str(p.get("name", "")) for p in proxies]
@@ -273,7 +383,7 @@ def main():
                           "(exit={}), leaving order unchanged".format(
                               proc.poll()))
                     print_log_tail(log_path)
-                    write_output(path, data, proxies[:TOP_N])
+                    write_output(path, data, trim(proxies))
                     return
                 with concurrent.futures.ThreadPoolExecutor(max_workers=32) as ex:
                     results = list(ex.map(measure, names))
@@ -300,7 +410,7 @@ def main():
     if not measured:
         print("sort_by_delay: no successful measurement, "
               "writing sanitized list in original order")
-        write_output(path, data, proxies[:TOP_N])
+        write_output(path, data, trim(proxies))
         return
     out = []
     for delay, proxy in measured:
@@ -308,7 +418,7 @@ def main():
         proxy["name"] = "[{}ms] {}".format(delay, proxy.get("name", ""))
         out.append(proxy)
     out.extend(failed)
-    write_output(path, data, out[:TOP_N])
+    write_output(path, data, trim(out))
 
 
 if __name__ == "__main__":

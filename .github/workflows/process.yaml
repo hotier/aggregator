@@ -2,8 +2,11 @@ name: Process
 
 on:
   schedule:
-    # 23:05 UTC = 07:05 Asia/Shanghai next day
+    # cron is UTC; GitHub's scheduler often fires late (observed 3-4.5h delay).
+    # 23:05 UTC = 07:05 Asia/Shanghai next day (in practice lands around 10:30 CST)
     - cron: "05 23 * * *"
+    # 11:05 UTC = 19:05 Asia/Shanghai (second daily slot, same cadence as upstream)
+    - cron: "05 11 * * *"
   workflow_dispatch:
 
 permissions:
@@ -18,6 +21,9 @@ env:
   LOCAL_BASEDIR: ${{ github.workspace }}/output
   SKIP_ALIVE_CHECK: "false"
   ENABLE_SPECIAL_PROTOCOLS: "true"
+  # GitHub crawler: use a personal token from secrets.GH_TOKEN if provided
+  # (search/code needs a user token), otherwise fall back to the built-in token.
+  GH_TOKEN: ${{ secrets.GH_TOKEN || github.token }}
 
 jobs:
   process:
@@ -40,7 +46,7 @@ jobs:
         run: pip3 install -r requirements.txt
 
       - name: Process
-        run: python -u subscribe/process.py -s subscribe/config.json --overwrite --no-skip-alive-check -i -t 8000 -n 128
+        run: python -u subscribe/process.py -s subscribe/config.json --overwrite --no-skip-alive-check -i -t 5000 -n 128
 
       - name: Sort by delay
         continue-on-error: true
@@ -51,8 +57,8 @@ jobs:
           ls -lh output/ || true
           echo "clash proxies:"
           grep -c "name:" output/clash.yaml || true
-          echo "v2ray lines:"
-          wc -l output/v2ray.txt || true
+          echo "v2ray subscription:"
+          wc -c output/v2ray.txt || true
 
       - name: Commit output
         run: |
