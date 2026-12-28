@@ -9,17 +9,27 @@
 
 本仓库的 GitHub Actions 每天自动爬取公开节点、验证存活、按实测延迟排序后发布到 Gist（secret gist，仅凭链接访问）。
 
-**Clash / mihomo**（第一行直连，第二行国内镜像 gh-proxy）
+**Clash / mihomo（直连）**
 
 ```text
 https://gist.githubusercontent.com/hotier/b58804959e94576ebe012333988290d1/raw/clash.yaml
+```
+
+**Clash / mihomo（国内镜像 gh-proxy）**
+
+```text
 https://gh-proxy.com/https://gist.githubusercontent.com/hotier/b58804959e94576ebe012333988290d1/raw/clash.yaml
 ```
 
-**V2Ray / 通用（base64）**（第一行直连，第二行国内镜像 gh-proxy）
+**V2Ray / 通用（base64）（直连）**
 
 ```text
 https://gist.githubusercontent.com/hotier/b58804959e94576ebe012333988290d1/raw/v2ray.txt
+```
+
+**V2Ray / 通用（base64）（国内镜像 gh-proxy）**
+
+```text
 https://gh-proxy.com/https://gist.githubusercontent.com/hotier/b58804959e94576ebe012333988290d1/raw/v2ray.txt
 ```
 
