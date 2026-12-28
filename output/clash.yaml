@@ -1,12 +1,26 @@
 proxies:
-- name: '[99ms] 🇺🇸 美国-紐華克-1'
+- name: '[108ms] 🇺🇸 美国-紐華克-1'
   server: 142.202.48.118
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[210ms] 🇨🇦 CA 9'
+- name: '[144ms] 🇯🇵 JP 14'
+  server: 172.66.47.161
+  port: 443
+  type: vless
+  uuid: cf2f070b-5bac-4fed-8e93-73b29eae513f
+  tls: true
+  servername: web-k3f9x2.pages.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /video/gergh0bselgpqrctdq8yra0lxkwlwf5ifqlaaw9vt1caab1uu1qcvaieek4prq0tfw8ovvftfuu=
+    headers:
+      Host: web-k3f9x2.pages.dev
+  udp: true
+- name: '[219ms] 🇨🇦 CA 6'
   server: lfk45ky1.zibayeman.com
   port: 8443
   type: vless
@@ -18,49 +32,7 @@ proxies:
     headers:
       Host: lfk45ky1.zibayeman.com
   udp: true
-- name: '[228ms] 🇺🇸 US 16'
-  server: 151.101.129.242
-  port: 443
-  type: vless
-  uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-  tls: true
-  servername: joyfuller-altruists.quick-cdn.net
-  client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: joyfuller-altruists.quick-cdn.net
-  udp: true
-- name: '[241ms] 🇺🇸 US 6'
-  server: 151.101.65.242
-  port: 443
-  type: vless
-  uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-  tls: true
-  servername: barbered-mattocks.video-streams.org
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: barbered-mattocks.video-streams.org
-  udp: true
-- name: '[246ms] ALIREWA-576'
-  server: barbered-mattocks.video-streams.org
-  port: 443
-  type: vless
-  uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-  tls: true
-  servername: barbered-mattocks.video-streams.org
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: barbered-mattocks.video-streams.org
-  udp: true
-- name: '[260ms] 🇺🇸 US 10'
+- name: '[253ms] 🇺🇸 US 10'
   server: sparkling-gadabout.quick-cdn.net
   port: 443
   type: vless
@@ -74,7 +46,63 @@ proxies:
     headers:
       Host: sparkling-gadabout.quick-cdn.net
   udp: true
-- name: '[329ms] 57.129.131.200 4443'
+- name: '[263ms] ALIREWA-576'
+  server: barbered-mattocks.video-streams.org
+  port: 443
+  type: vless
+  uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+  tls: true
+  servername: barbered-mattocks.video-streams.org
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: barbered-mattocks.video-streams.org
+  udp: true
+- name: '[265ms] 🇺🇸 US 6'
+  server: 151.101.65.242
+  port: 443
+  type: vless
+  uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+  tls: true
+  servername: barbered-mattocks.video-streams.org
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: barbered-mattocks.video-streams.org
+  udp: true
+- name: '[284ms] 🇺🇸 US 11'
+  server: imaginary-warren.video-streams.org
+  port: 443
+  type: vless
+  uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+  tls: true
+  servername: imaginary-warren.video-streams.org
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: imaginary-warren.video-streams.org
+  udp: true
+- name: '[318ms] 🇺🇸 US 15'
+  server: 151.101.129.242
+  port: 443
+  type: vless
+  uuid: d2285863-72f2-4ba5-8046-21f5066877ab
+  tls: true
+  servername: joyfuller-altruists.quick-cdn.net
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: joyfuller-altruists.quick-cdn.net
+  udp: true
+- name: '[330ms] 57.129.131.200 4443'
   server: 57.129.131.200
   port: 4443
   type: vless
@@ -82,51 +110,7 @@ proxies:
   tls: false
   network: tcp
   udp: true
-- name: '[330ms] 🇺🇸 US 20'
-  server: 146.75.37.242
-  port: 443
-  type: vless
-  uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-  tls: true
-  servername: joyfuller-altruists.quick-cdn.net
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: joyfuller-altruists.quick-cdn.net
-  udp: true
-- name: '[376ms] 🇺🇸 US 21'
-  server: 140.248.149.242
-  port: 443
-  type: vless
-  uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-  tls: true
-  servername: joyfuller-altruists.quick-cdn.net
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: joyfuller-altruists.quick-cdn.net
-  udp: true
-- name: '[485ms] 🇺🇸 US 28'
-  server: www.upwork.com
-  port: 443
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  tls: true
-  alpn:
-  - http/1.1
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-  udp: true
-- name: '[495ms] 🇩🇪 德国-法兰克福-1'
+- name: '[492ms] 🇩🇪 德国-法兰克福-1'
   server: 82.153.62.44
   port: 1270
   type: vmess
@@ -136,14 +120,7 @@ proxies:
   tls: true
   skip-cert-verify: true
   udp: true
-- name: '[498ms] 🇧🇷 巴西-圣保罗-2'
-  server: 151.244.213.9
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[498ms] 🇩🇪 德国-法兰克福-2'
+- name: '[494ms] 🇩🇪 德国-法兰克福-2'
   server: 64.204.147.161
   port: 1270
   type: vmess
@@ -153,14 +130,31 @@ proxies:
   tls: true
   skip-cert-verify: true
   udp: true
-- name: '[511ms] 🇧🇷 巴西-圣保罗-1'
+- name: '[504ms] 🇧🇷 巴西-圣保罗-1'
   server: 151.244.213.45
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: '[511ms] 🇳🇱 NL 20'
+- name: '[506ms] 🇧🇷 巴西-圣保罗-2'
+  server: 151.244.213.9
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: '[507ms] 🇩🇪 德国-法兰克福-3'
+  server: 64.204.147.53
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  udp: true
+- name: '[510ms] 🇳🇱 NL 18'
   server: 87.58.201.152
   port: 8443
   type: vless
@@ -177,8 +171,19 @@ proxies:
     host: nl1.relayhub.icu
     mode: packet-up
   udp: true
-- name: '[518ms] 🇵🇱 PL 55'
-  server: 179.253.101.151
+- name: '[510ms] 🇩🇪 DE 50'
+  server: 179.253.172.120
+  port: 443
+  type: vless
+  uuid: d7c136ef-5c41-4a81-81d6-4eec91e1f4ab
+  tls: true
+  flow: xtls-rprx-vision
+  servername: refbpn.2bd.net
+  client-fingerprint: firefox
+  network: tcp
+  udp: true
+- name: '[522ms] 🇩🇪 DE 21'
+  server: 179.253.100.106
   port: 443
   type: vless
   uuid: 187a5654-dea9-4637-b072-eb0580387ea6
@@ -187,21 +192,25 @@ proxies:
   - h2
   - http/1.1
   flow: xtls-rprx-vision
-  servername: tls-101-151.antiviruses.cc
+  servername: woodland.antiviruses.cc
   client-fingerprint: firefox
   network: tcp
   udp: true
-- name: '[522ms] 🇩🇪 德国-法兰克福-3'
-  server: 64.204.147.53
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
+- name: '[539ms] 🇳🇱 NL 17'
+  server: 132.243.221.139
+  port: 8443
+  type: vless
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
   tls: true
-  skip-cert-verify: true
+  servername: nl2.relaysurf.icu
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /connect
+    host: nl2.relaysurf.icu
+    mode: packet-up
   udp: true
-- name: '[530ms] 🇳🇱 NL 22'
+- name: '[552ms] 🇳🇱 NL 16'
   server: 132.243.221.104
   port: 8443
   type: vless
@@ -218,76 +227,39 @@ proxies:
     host: nl3.relayhub.icu
     mode: packet-up
   udp: true
-- name: '[534ms] 🇺🇸 US 15'
-  server: www.canva.com
-  port: 443
+- name: '[572ms] 🇵🇱 PL 5'
+  server: 179.253.95.154
+  port: 2053
   type: vless
-  uuid: bcdd0a94-5ddc-4c68-b947-0ba4a64ee4e8
-  tls: true
-  servername: proxy.csctvawtfagent.com
-  client-fingerprint: unsafe
-  network: xhttp
-  xhttp-opts:
-    path: /vless-sv
-    host: proxy.csctvawtfagent.com
-  udp: true
-- name: '[535ms] 🇵🇱 PL 32'
-  server: 179.253.101.150
-  port: 443
-  type: vless
-  uuid: 187a5654-dea9-4637-b072-eb0580387ea6
+  uuid: 786a8581-f9a3-4511-826f-8de315de4e52
   tls: true
   alpn:
   - h2
-  - http/1.1
-  flow: xtls-rprx-vision
-  servername: tls-101-150.antiviruses.cc
-  client-fingerprint: firefox
-  network: tcp
-  udp: true
-- name: '[548ms] 🇳🇱 NL 21'
-  server: 132.243.221.139
-  port: 8443
-  type: vless
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  tls: true
-  servername: nl2.relaysurf.icu
-  client-fingerprint: firefox
+  servername: streamlive.portal-guard.com
+  client-fingerprint: chrome
   network: xhttp
   xhttp-opts:
-    path: /connect
-    host: nl2.relaysurf.icu
-    mode: packet-up
+    path: /assets/stream-7e92c4/
+    host: streamlive.portal-guard.com
+    mode: auto
   udp: true
-- name: '[548ms] 🇳🇱 NL 19'
-  server: 132.243.221.183
-  port: 8443
+- name: '[574ms] 🇵🇱 PL 2'
+  server: 179.253.95.181
+  port: 2053
   type: vless
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  uuid: 932fc3dd-5fb7-439b-8a2f-22280fdcea86
   tls: true
   alpn:
   - h2
-  - http/1.1
-  servername: nl3.relayhub.icu
-  client-fingerprint: firefox
+  servername: streamlive.portal-guard.com
+  client-fingerprint: chrome
   network: xhttp
   xhttp-opts:
-    path: /connect
-    host: nl3.relayhub.icu
-    mode: packet-up
+    path: /assets/stream-7e92c4/
+    host: streamlive.portal-guard.com
+    mode: auto
   udp: true
-- name: '[549ms] 🇩🇪 DE 44'
-  server: 179.253.172.120
-  port: 443
-  type: vless
-  uuid: d7c136ef-5c41-4a81-81d6-4eec91e1f4ab
-  tls: true
-  flow: xtls-rprx-vision
-  servername: refbpn.2bd.net
-  client-fingerprint: firefox
-  network: tcp
-  udp: true
-- name: '[564ms] 🇵🇱 PL 31'
+- name: '[582ms] 🇵🇱 PL 21'
   server: 132.243.212.124
   port: 8443
   type: vless
@@ -301,7 +273,7 @@ proxies:
     host: pl2.relaysurf.icu
     mode: packet-up
   udp: true
-- name: '[569ms] 🇵🇱 PL 30'
+- name: '[582ms] 🇵🇱 PL 24'
   server: 31.77.56.117
   port: 8443
   type: vless
@@ -318,86 +290,21 @@ proxies:
     host: pl1.relayhub.icu
     mode: packet-up
   udp: true
-- name: '[582ms] 🇵🇱 PL 5'
-  server: 179.253.95.106
-  port: 2053
-  type: vless
-  uuid: 786a8581-f9a3-4511-826f-8de315de4e52
-  tls: true
-  servername: streamlive.portal-guard.com
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /assets/stream-7e92c4/
-    host: streamlive.portal-guard.com
-    mode: auto
-  udp: true
-- name: '[584ms] 🇵🇱 PL 2'
-  server: 179.253.95.154
-  port: 2053
-  type: vless
-  uuid: 786a8581-f9a3-4511-826f-8de315de4e52
-  tls: true
-  alpn:
-  - h2
-  servername: streamlive.portal-guard.com
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /assets/stream-7e92c4/
-    host: streamlive.portal-guard.com
-    mode: auto
-  udp: true
-- name: '[584ms] 🇵🇱 PL 3'
-  server: 179.253.95.181
-  port: 2053
-  type: vless
-  uuid: 932fc3dd-5fb7-439b-8a2f-22280fdcea86
-  tls: true
-  alpn:
-  - h2
-  servername: streamlive.portal-guard.com
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /assets/stream-7e92c4/
-    host: streamlive.portal-guard.com
-    mode: auto
-  udp: true
-- name: '[604ms] BY 2'
-  server: 134.17.14.124
+- name: '[584ms] 🇵🇱 PL 23'
+  server: 179.253.101.150
   port: 443
   type: vless
-  uuid: 8d562809-fcba-4612-a8bb-e5e008c36112
-  tls: true
-  alpn:
-  - h2
-  servername: byw-2.avito.business
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /api/v2/upload/8a3f1c5be24d2854
-    host: byw-2.avito.business
-    mode: stream-one
-  udp: true
-- name: '[605ms] EE 5'
-  server: 132.243.65.220
-  port: 8443
-  type: vless
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  uuid: 187a5654-dea9-4637-b072-eb0580387ea6
   tls: true
   alpn:
   - h2
   - http/1.1
-  servername: ee3.relayhub.icu
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /connect
-    host: ee3.relayhub.icu
-    mode: packet-up
+  flow: xtls-rprx-vision
+  servername: tls-101-150.antiviruses.cc
+  client-fingerprint: firefox
+  network: tcp
   udp: true
-- name: '[607ms] 🇵🇱 PL 6'
+- name: '[584ms] 🇵🇱 PL 6'
   server: 179.253.95.188
   port: 2053
   type: vless
@@ -413,37 +320,40 @@ proxies:
     host: streamlive.portal-guard.com
     mode: auto
   udp: true
-- name: '[610ms] 🇩🇪 DE 17'
-  server: static.224.138.28.2.clients.your-server.de
-  port: 443
-  type: vless
-  uuid: bdf2a36b-409a-48fa-9cf5-20ac0e244171
-  tls: true
-  alpn:
-  - h2
-  - http/1.1
-  flow: xtls-rprx-vision
-  servername: static.54.132.13.49.clients.your-server.de
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: '[616ms] BY'
-  server: 134.17.14.102
+- name: '[589ms] BY'
+  server: 134.17.14.124
   port: 443
   type: vless
   uuid: 8d562809-fcba-4612-a8bb-e5e008c36112
   tls: true
   alpn:
   - h2
-  servername: byw-3.avito.business
+  servername: byw-2.avito.business
   client-fingerprint: firefox
   network: xhttp
   xhttp-opts:
     path: /api/v2/upload/8a3f1c5be24d2854
-    host: byw-3.avito.business
+    host: byw-2.avito.business
     mode: stream-one
   udp: true
-- name: '[630ms] 🇫🇷 FR 44'
+- name: '[590ms] 🇳🇱 NL 19'
+  server: 132.243.221.183
+  port: 8443
+  type: vless
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  tls: true
+  alpn:
+  - h2
+  - http/1.1
+  servername: nl3.relayhub.icu
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /connect
+    host: nl3.relayhub.icu
+    mode: packet-up
+  udp: true
+- name: '[599ms] 🇫🇷 FR 31'
   server: 193.148.253.228
   port: 443
   type: vless
@@ -460,23 +370,7 @@ proxies:
     host: mama2a.baklajann.ru
     mode: auto
   udp: true
-- name: '[643ms] 🇵🇱 PL 7'
-  server: 179.253.95.137
-  port: 2053
-  type: vless
-  uuid: 786a8581-f9a3-4511-826f-8de315de4e52
-  tls: true
-  alpn:
-  - h2
-  servername: streamlive.portal-guard.com
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /assets/stream-7e92c4/
-    host: streamlive.portal-guard.com
-    mode: auto
-  udp: true
-- name: '[648ms] 🇵🇱 PL 16'
+- name: '[604ms] 🇵🇱 PL 15'
   server: 179.253.95.160
   port: 2053
   type: vless
@@ -492,15 +386,21 @@ proxies:
     host: streamlive.portal-guard.com
     mode: auto
   udp: true
-- name: '[652ms] 8443-1N'
-  server: arubcheck2.footballfantasyforum.com
-  port: 8443
+- name: '[607ms] 🇵🇱 PL 4'
+  server: 179.253.95.106
+  port: 2053
   type: vless
-  uuid: 01446051-b2fc-4f3d-a85c-7c211e6d5da9
+  uuid: 786a8581-f9a3-4511-826f-8de315de4e52
   tls: true
-  network: tcp
+  servername: streamlive.portal-guard.com
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /assets/stream-7e92c4/
+    host: streamlive.portal-guard.com
+    mode: auto
   udp: true
-- name: '[658ms] 🇩🇪 DE 74'
+- name: '[612ms] 🇩🇪 DE 77'
   server: 91.107.247.173
   port: 2083
   type: vless
@@ -514,7 +414,75 @@ proxies:
     headers:
       Host: sino.bestsellers1.site
   udp: true
-- name: '[663ms] 🇩🇪 DE 63'
+- name: '[614ms] FI 26'
+  server: 31.76.30.253
+  port: 8010
+  type: vless
+  uuid: 43875cea-4940-4e9c-8362-b3858171968f
+  tls: true
+  servername: fi2.detectivegame.world
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /xh
+    host: fi2.detectivegame.world
+    mode: auto
+  udp: true
+- name: '[615ms] 🇵🇱 PL 7'
+  server: 179.253.95.137
+  port: 2053
+  type: vless
+  uuid: 786a8581-f9a3-4511-826f-8de315de4e52
+  tls: true
+  alpn:
+  - h2
+  servername: streamlive.portal-guard.com
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /assets/stream-7e92c4/
+    host: streamlive.portal-guard.com
+    mode: auto
+  udp: true
+- name: '[616ms] BY 2'
+  server: 134.17.14.102
+  port: 443
+  type: vless
+  uuid: 8d562809-fcba-4612-a8bb-e5e008c36112
+  tls: true
+  alpn:
+  - h2
+  servername: byw-3.avito.business
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /api/v2/upload/8a3f1c5be24d2854
+    host: byw-3.avito.business
+    mode: stream-one
+  udp: true
+- name: '[619ms] 🇩🇪 DE 76'
+  server: static.224.138.28.2.clients.your-server.de
+  port: 443
+  type: vless
+  uuid: bdf2a36b-409a-48fa-9cf5-20ac0e244171
+  tls: true
+  alpn:
+  - h2
+  - http/1.1
+  flow: xtls-rprx-vision
+  servername: static.54.132.13.49.clients.your-server.de
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: '[620ms] 8443-1N'
+  server: arubcheck2.footballfantasyforum.com
+  port: 8443
+  type: vless
+  uuid: 01446051-b2fc-4f3d-a85c-7c211e6d5da9
+  tls: true
+  network: tcp
+  udp: true
+- name: '[631ms] 🇩🇪 DE 67'
   server: 91.107.188.129
   port: 2083
   type: vless
@@ -528,23 +496,24 @@ proxies:
     headers:
       Host: site.check-looks.space
   udp: true
-- name: '[671ms] FI 3'
-  server: otium-api-1.cloud-files.app
-  port: 443
+- name: '[633ms] EE 4'
+  server: 132.243.65.220
+  port: 8443
   type: vless
-  uuid: f132b3dd-6d6b-4871-9e94-5541eabad929
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
   tls: true
   alpn:
   - h2
-  servername: otium-api-1.cloud-files.app
+  - http/1.1
+  servername: ee3.relayhub.icu
   client-fingerprint: chrome
   network: xhttp
   xhttp-opts:
-    path: /upload
-    host: otium-api-1.cloud-files.app
+    path: /connect
+    host: ee3.relayhub.icu
     mode: packet-up
   udp: true
-- name: '[675ms] 🇳🇱 NL 5'
+- name: '[658ms] 🇳🇱 NL 5'
   server: 157.90.163.56
   port: 443
   type: vless
@@ -558,7 +527,7 @@ proxies:
     headers:
       Host: nam.node-37.ir
   udp: true
-- name: '[697ms] SE 4'
+- name: '[681ms] SE 21'
   server: sw3.abyssguard.online
   port: 8443
   type: vless
@@ -569,7 +538,7 @@ proxies:
   client-fingerprint: qq
   network: tcp
   udp: true
-- name: '[747ms] 🇫🇷 FR 2'
+- name: '[690ms] 🇫🇷 FR 2'
   server: 108.138.32.110
   port: 443
   type: vless
@@ -585,75 +554,7 @@ proxies:
     headers:
       Host: d14jyezfrcyf60.cloudfront.net
   udp: true
-- name: '[819ms] 🇸🇬 SG 28'
-  server: 217.142.185.237
-  port: 2053
-  type: vless
-  uuid: 5c03c190-b7e7-40ee-bdff-df71a1be8e29
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
-  udp: true
-- name: '[820ms] FI'
-  server: 95.129.236.121
-  port: 443
-  type: vless
-  uuid: 9825355a-0ede-4a70-a85d-fbede272ff38
-  tls: true
-  alpn:
-  - http/1.1
-  servername: hub.victoriamet.net
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /gateway/v1/ws/0b9a45f442be0384dc7d896585f0f588
-    headers:
-      Host: hub.victoriamet.net
-  udp: true
-- name: '[829ms] 🇸🇬 SG 32'
-  server: 158.178.233.216
-  port: 443
-  type: vless
-  uuid: 1b03a5f0-46c7-4e33-a019-6412935d58ef
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
-  udp: true
-- name: '[847ms] 🇩🇪 DE 51'
-  server: de.angelinavpn.com
-  port: 3443
-  type: vless
-  uuid: c5b99f66-3e8b-4f7e-868d-9cfb073b1412
-  tls: true
-  alpn:
-  - http/1.1
-  servername: top8hs.online
-  client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /ff2f3badf677-ws
-    headers:
-      Host: top8hs.online
-  udp: true
-- name: '[857ms] 🇵🇱 PL 8'
-  server: 179.253.95.179
-  port: 2053
-  type: vless
-  uuid: 2b0d507b-34d0-456b-8de4-3a1eb314feb0
-  tls: true
-  alpn:
-  - h2
-  servername: streamlive.portal-guard.com
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /assets/stream-7e92c4/
-    host: streamlive.portal-guard.com
-    mode: auto
-  udp: true
-- name: '[859ms] 🇵🇱 PL 9'
+- name: '[743ms] 🇵🇱 PL 9'
   server: 179.253.95.183
   port: 2053
   type: vless
@@ -669,300 +570,46 @@ proxies:
     host: streamlive.portal-guard.com
     mode: auto
   udp: true
-- name: '[873ms] 🇩🇪 DE 67'
-  server: 79.137.192.68
-  port: 443
+- name: '[774ms] 🇵🇱 PL 8'
+  server: 179.253.95.179
+  port: 2053
   type: vless
-  uuid: 91a840e8-f33e-42f4-8d82-1612ec893581
+  uuid: 2b0d507b-34d0-456b-8de4-3a1eb314feb0
   tls: true
-  servername: de.bimbum.online
+  alpn:
+  - h2
+  servername: streamlive.portal-guard.com
   client-fingerprint: chrome
   network: xhttp
   xhttp-opts:
-    path: /cdn/8ca25a
-    host: de.bimbum.online
+    path: /assets/stream-7e92c4/
+    host: streamlive.portal-guard.com
     mode: auto
   udp: true
-- name: '[877ms] ID 2'
-  server: 168.110.215.172
-  port: 8443
-  type: vless
-  uuid: 00f9eb23-97a7-45c2-84f5-2e977eb61a51
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
-  udp: true
-- name: '[883ms] FI 2'
-  server: claude.prem-ai.shop
+- name: '[777ms] FI 2'
+  server: 95.129.236.121
   port: 443
   type: vless
-  uuid: 3825dcb0-bc7e-4c8a-832e-b6d74c98e219
+  uuid: 9825355a-0ede-4a70-a85d-fbede272ff38
   tls: true
   alpn:
   - http/1.1
-  servername: claude.prem-ai.shop
+  servername: hub.victoriamet.net
   client-fingerprint: chrome
   network: ws
   ws-opts:
     path: /gateway/v1/ws/0b9a45f442be0384dc7d896585f0f588
     headers:
-      Host: claude.prem-ai.shop
+      Host: hub.victoriamet.net
   udp: true
-- name: '[898ms] 🇳🇱 NL 38'
-  server: 83.141.92.243
-  port: 17443
-  type: vless
-  uuid: 44a20acd-da91-45ae-9074-9a3886a61a17
-  tls: true
-  servername: 83-141-92-243.sslip.io
-  network: ws
-  ws-opts:
-    path: /smf-blank-nl-7827cb86c47846?smf_observe=gn9qrr7cwxqkqwso9m7p2mo48rl-oxbbqybvfybycuy
-    headers:
-      Host: 83-141-92-243.sslip.io
+- name: '[799ms] 🇸🇬 SG 24'
+  server: 86.38.247.109
+  port: 2087
+  type: trojan
+  password: sshs8_6481354771
+  sni: ul-singapore1.09vpn.com
   udp: true
-- name: '[919ms] 150.95.109.109 2086'
-  server: 150.95.109.109
-  port: 2086
-  type: vless
-  uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
-  tls: false
-  network: tcp
-  udp: true
-- name: '[937ms] 🇪🇸 ES 15'
-  server: 5.42.106.78
-  port: 10443
-  type: vless
-  uuid: 8bd5c3e1-1bba-4a01-9e4d-2e6b134462fd
-  tls: true
-  alpn:
-  - h2
-  - http/1.1
-  flow: xtls-rprx-vision
-  servername: mart.de-popular-cars.bar
-  client-fingerprint: qq
-  network: tcp
-  udp: true
-- name: '[941ms] ALIREWA-424'
-  server: 152.69.226.63
-  port: 25555
-  type: vless
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
-  udp: true
-- name: '[966ms] 🇫🇷 FR 55'
-  server: 85.192.30.162
-  port: 443
-  type: vless
-  uuid: 4aa54b4c-55b0-42c7-8b30-d3847a9b0dde
-  tls: true
-  servername: vertex.yoopiyo.ru
-  client-fingerprint: chrome
-  network: xhttp
-  xhttp-opts:
-    path: /api/cart/sync/
-    host: vertex.yoopiyo.ru
-    mode: packet-up
-  udp: true
-- name: '[967ms] 🇺🇸 US 29'
-  server: quasarzone.com
-  port: 443
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  tls: true
-  alpn:
-  - http/1.1
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-  udp: true
-- name: '[1113ms] 🇳🇱 NL 30'
-  server: 193.111.204.137
-  port: 8443
-  type: vless
-  uuid: 4aa54b4c-55b0-42c7-8b30-d3847a9b0dde
-  tls: true
-  servername: atlas.yoopiyo.ru
-  network: xhttp
-  xhttp-opts:
-    path: /api/cart/sync/
-    host: atlas.yoopiyo.ru
-    mode: packet-up
-  udp: true
-- name: '[1146ms] ZA 2'
-  server: platform113.golnamakcert.top
-  port: 80
-  type: vless
-  uuid: e13cf851-b4fd-413b-8d49-146e6eb8e5d4
-  tls: false
-  servername: platform113.halalkhor.info
-  network: ws
-  ws-opts:
-    path: /platform113
-    headers:
-      Host: platform113.halalkhor.info
-  udp: true
-- name: '[1160ms] ZA'
-  server: platform118.golnamakcert.top
-  port: 80
-  type: vless
-  uuid: e13cf851-b4fd-413b-8d49-146e6eb8e5d4
-  tls: false
-  network: ws
-  ws-opts:
-    path: /platform118
-    headers:
-      Host: platform118.halalkhor.info
-  udp: true
-- name: '[1176ms] ZA 8'
-  server: platform117.golnamakcert.top
-  port: 80
-  type: vless
-  uuid: e13cf851-b4fd-413b-8d49-146e6eb8e5d4
-  tls: false
-  network: ws
-  ws-opts:
-    path: /platform117
-    headers:
-      Host: platform117.golnamakcert.top
-  udp: true
-- name: '[1184ms] ZA 6'
-  server: platform115.golnamakcert.top
-  port: 80
-  type: vless
-  uuid: e13cf851-b4fd-413b-8d49-146e6eb8e5d4
-  tls: false
-  network: ws
-  ws-opts:
-    path: /platform115
-    headers:
-      Host: platform115.halalkhor.info
-  udp: true
-- name: '[1550ms] 🇩🇪 DE 57'
-  server: sowt-analitics.me
-  port: 443
-  type: vless
-  uuid: 3825dcb0-bc7e-4c8a-832e-b6d74c98e219
-  tls: true
-  servername: sowt-analitics.me
-  network: ws
-  ws-opts:
-    path: /gateway/v1/ws/4988a090b20f2c75aede7e1984d20ad9
-    headers:
-      Host: sowt-analitics.me
-  udp: true
-- name: '[1683ms] ALIREWA-590'
-  server: 85d7c15fb5b2.xorvia.ir
-  port: 443
-  type: vless
-  uuid: 194ae8b9-0426-43ac-9bd5-6da9ea92857c
-  tls: true
-  alpn:
-  - h2
-  - http/1.1
-  flow: xtls-rprx-vision
-  servername: static.214.145.90.157.clients.your-server.de
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: '[1932ms] 🇫🇷 FR 3'
-  server: 43.254.164.112
-  port: 8443
-  type: vless
-  uuid: 4173ee0d-4633-4ddf-bbda-bf4d0612f8d5
-  tls: true
-  servername: lion-animals-rick-howard.trycloudflare.com
-  network: ws
-  ws-opts:
-    path: /4173ee0d-4633-4ddf-bbda-bf4d0612f8d5-vless
-    headers:
-      Host: lion-animals-rick-howard.trycloudflare.com
-  udp: true
-- name: '[2158ms] 🇸🇬 SG 2'
-  server: 104.19.0.1
-  port: 443
-  type: vless
-  uuid: 54b0b6d1-c378-47ae-b4f7-b1755bd6c63a
-  tls: true
-  servername: orc.a56.me
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /cdnws
-    headers:
-      Host: orc.a56.me
-  udp: true
-- name: '[2196ms] 🇸🇬 SG 10'
-  server: 188.114.99.0
-  port: 443
-  type: vless
-  uuid: 54b0b6d1-c378-47ae-b4f7-b1755bd6c63a
-  tls: true
-  alpn:
-  - http/1.1
-  servername: orc.a56.me
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /cdnws
-    headers:
-      Host: orc.a56.me
-  udp: true
-- name: '[2435ms] 🇯🇵 JP 9'
-  server: icook.hk
-  port: 443
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-  udp: true
-- name: '[2499ms] 🇸🇬 SG 33'
-  server: 188.114.98.0
-  port: 443
-  type: vless
-  uuid: 54b0b6d1-c378-47ae-b4f7-b1755bd6c63a
-  tls: true
-  alpn:
-  - http/1.1
-  servername: orc.a56.me
-  client-fingerprint: safari
-  network: ws
-  ws-opts:
-    path: /cdnws
-    headers:
-      Host: orc.a56.me
-  udp: true
-- name: 🇸🇬 SG
-  server: 172.67.161.104
-  port: 443
-  type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  tls: true
-  alpn:
-  - http/1.1
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-  udp: true
-- name: 🇬🇧 GB 6
+- name: '[801ms] 🇬🇧 GB 6'
   server: fi-288-cn61.tunel-to-russia.site
   port: 8444
   type: vless
@@ -979,22 +626,271 @@ proxies:
     host: fi-288-cn61.tunel-to-russia.site
     mode: auto
   udp: true
-- name: 🇸🇬 SG 7
-  server: www.price.com.hk
-  port: 443
+- name: '[830ms] ALIREWA-424'
+  server: 152.69.226.63
+  port: 25555
   type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  tls: true
-  servername: xx.jimobenpao.com
-  client-fingerprint: chrome
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  tls: false
   network: ws
   ws-opts:
     path: /
-    headers:
-      Host: xx.jimobenpao.com
   udp: true
-- name: 🇸🇬 SG 8
-  server: 104.17.189.171
+- name: '[833ms] 🇩🇪 DE 57'
+  server: de.angelinavpn.com
+  port: 3443
+  type: vless
+  uuid: c5b99f66-3e8b-4f7e-868d-9cfb073b1412
+  tls: true
+  alpn:
+  - http/1.1
+  servername: top8hs.online
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /ff2f3badf677-ws
+    headers:
+      Host: top8hs.online
+  udp: true
+- name: '[853ms] FI 3'
+  server: claude.prem-ai.shop
+  port: 443
+  type: vless
+  uuid: 3825dcb0-bc7e-4c8a-832e-b6d74c98e219
+  tls: true
+  alpn:
+  - http/1.1
+  servername: claude.prem-ai.shop
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /gateway/v1/ws/0b9a45f442be0384dc7d896585f0f588
+    headers:
+      Host: claude.prem-ai.shop
+  udp: true
+- name: '[914ms] 🇳🇱 NL 36'
+  server: 83.141.92.243
+  port: 17443
+  type: vless
+  uuid: 44a20acd-da91-45ae-9074-9a3886a61a17
+  tls: true
+  servername: 83-141-92-243.sslip.io
+  network: ws
+  ws-opts:
+    path: /smf-blank-nl-7827cb86c47846?smf_observe=gn9qrr7cwxqkqwso9m7p2mo48rl-oxbbqybvfybycuy
+    headers:
+      Host: 83-141-92-243.sslip.io
+  udp: true
+- name: '[928ms] 150.95.109.109 2086'
+  server: 150.95.109.109
+  port: 2086
+  type: vless
+  uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
+  tls: false
+  network: tcp
+  udp: true
+- name: '[933ms] 🇩🇪 DE 70'
+  server: 79.137.192.68
+  port: 443
+  type: vless
+  uuid: 91a840e8-f33e-42f4-8d82-1612ec893581
+  tls: true
+  servername: de.bimbum.online
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /cdn/8ca25a
+    host: de.bimbum.online
+    mode: auto
+  udp: true
+- name: '[935ms] 🇫🇷 FR 54'
+  server: 85.192.30.162
+  port: 443
+  type: vless
+  uuid: 4aa54b4c-55b0-42c7-8b30-d3847a9b0dde
+  tls: true
+  servername: vertex.yoopiyo.ru
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /api/cart/sync/
+    host: vertex.yoopiyo.ru
+    mode: packet-up
+  udp: true
+- name: '[946ms] 🇪🇸 ES 14'
+  server: 5.42.106.78
+  port: 10443
+  type: vless
+  uuid: 8bd5c3e1-1bba-4a01-9e4d-2e6b134462fd
+  tls: true
+  alpn:
+  - h2
+  - http/1.1
+  flow: xtls-rprx-vision
+  servername: mart.de-popular-cars.bar
+  client-fingerprint: qq
+  network: tcp
+  udp: true
+- name: '[1100ms] 🇳🇱 NL 27'
+  server: 193.111.204.137
+  port: 8443
+  type: vless
+  uuid: 4aa54b4c-55b0-42c7-8b30-d3847a9b0dde
+  tls: true
+  servername: atlas.yoopiyo.ru
+  network: xhttp
+  xhttp-opts:
+    path: /api/cart/sync/
+    host: atlas.yoopiyo.ru
+    mode: packet-up
+  udp: true
+- name: '[1126ms] ZA 2'
+  server: platform113.golnamakcert.top
+  port: 80
+  type: vless
+  uuid: e13cf851-b4fd-413b-8d49-146e6eb8e5d4
+  tls: false
+  servername: platform113.halalkhor.info
+  network: ws
+  ws-opts:
+    path: /platform113
+    headers:
+      Host: platform113.halalkhor.info
+  udp: true
+- name: '[1136ms] ZA 3'
+  server: platform115.golnamakcert.top
+  port: 80
+  type: vless
+  uuid: e13cf851-b4fd-413b-8d49-146e6eb8e5d4
+  tls: false
+  network: ws
+  ws-opts:
+    path: /platform115
+    headers:
+      Host: platform115.halalkhor.info
+  udp: true
+- name: '[1148ms] ZA 4'
+  server: platform118.golnamakcert.top
+  port: 80
+  type: vless
+  uuid: e13cf851-b4fd-413b-8d49-146e6eb8e5d4
+  tls: false
+  network: ws
+  ws-opts:
+    path: /platform118
+    headers:
+      Host: platform118.halalkhor.info
+  udp: true
+- name: '[1295ms] 🇺🇸 US 14'
+  server: www.canva.com
+  port: 443
+  type: vless
+  uuid: bcdd0a94-5ddc-4c68-b947-0ba4a64ee4e8
+  tls: true
+  servername: proxy.csctvawtfagent.com
+  client-fingerprint: unsafe
+  network: xhttp
+  xhttp-opts:
+    path: /vless-sv
+    host: proxy.csctvawtfagent.com
+  udp: true
+- name: '[1473ms] 129.159.156.109 50160'
+  server: 129.159.156.109
+  port: 50160
+  type: hysteria2
+  password: f25f19f29ce3fb53a35bf1b35b452a43
+  auth: f25f19f29ce3fb53a35bf1b35b452a43
+  skip-cert-verify: true
+  udp: true
+- name: '[1548ms] 🇩🇪 DE 62'
+  server: sowt-analitics.me
+  port: 443
+  type: vless
+  uuid: 3825dcb0-bc7e-4c8a-832e-b6d74c98e219
+  tls: true
+  servername: sowt-analitics.me
+  network: ws
+  ws-opts:
+    path: /gateway/v1/ws/4988a090b20f2c75aede7e1984d20ad9
+    headers:
+      Host: sowt-analitics.me
+  udp: true
+- name: '[1873ms] 🇸🇬 SG'
+  server: 104.19.0.1
+  port: 443
+  type: vless
+  uuid: 54b0b6d1-c378-47ae-b4f7-b1755bd6c63a
+  tls: true
+  servername: orc.a56.me
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /cdnws
+    headers:
+      Host: orc.a56.me
+  udp: true
+- name: '[1932ms] 🇸🇬 SG 25'
+  server: 188.114.98.0
+  port: 443
+  type: vless
+  uuid: 54b0b6d1-c378-47ae-b4f7-b1755bd6c63a
+  tls: true
+  alpn:
+  - http/1.1
+  servername: orc.a56.me
+  client-fingerprint: safari
+  network: ws
+  ws-opts:
+    path: /cdnws
+    headers:
+      Host: orc.a56.me
+  udp: true
+- name: '[2038ms] 🇸🇬 SG 4'
+  server: 188.114.99.0
+  port: 443
+  type: vless
+  uuid: 54b0b6d1-c378-47ae-b4f7-b1755bd6c63a
+  tls: true
+  alpn:
+  - http/1.1
+  servername: orc.a56.me
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /cdnws
+    headers:
+      Host: orc.a56.me
+  udp: true
+- name: '[2431ms] 🇺🇸 US 13'
+  server: 172.67.155.224
+  port: 443
+  type: vless
+  uuid: bcdd0a94-5ddc-4c68-b947-0ba4a64ee4e8
+  tls: true
+  servername: proxy.csctvawtfagent.com
+  client-fingerprint: chrome
+  network: xhttp
+  xhttp-opts:
+    path: /vless-sv
+    host: proxy.csctvawtfagent.com
+    mode: auto
+  udp: true
+- name: ALIREWA-590
+  server: 85d7c15fb5b2.xorvia.ir
+  port: 443
+  type: vless
+  uuid: 194ae8b9-0426-43ac-9bd5-6da9ea92857c
+  tls: true
+  alpn:
+  - h2
+  - http/1.1
+  flow: xtls-rprx-vision
+  servername: static.214.145.90.157.clients.your-server.de
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: 🇺🇸 US 25
+  server: cmcc.090227.xyz
   port: 443
   type: vless
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
@@ -1009,178 +905,166 @@ proxies:
     headers:
       Host: xx.jimobenpao.com
   udp: true
-- name: 🇸🇬 SG 9
-  server: time.is
+- name: DECOY222 U-9A9A-6FC6
+  server: 188.114.99.0
   port: 443
   type: vless
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  uuid: bcdd0a94-5ddc-4c68-b947-0ba4a64ee4e8
   tls: true
-  servername: xx.jimobenpao.com
+  alpn:
+  - h2
+  servername: proxy.csctvawtfagent.com
   client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
+  network: xhttp
+  xhttp-opts:
+    path: /vless-sv
+    host: proxy.csctvawtfagent.com
+    mode: auto
   udp: true
 proxy-groups:
 - name: 手动选择
   type: select
   proxies:
   - 自动测速
-  - '[99ms] 🇺🇸 美国-紐華克-1'
-  - '[210ms] 🇨🇦 CA 9'
-  - '[228ms] 🇺🇸 US 16'
-  - '[241ms] 🇺🇸 US 6'
-  - '[246ms] ALIREWA-576'
-  - '[260ms] 🇺🇸 US 10'
-  - '[329ms] 57.129.131.200 4443'
-  - '[330ms] 🇺🇸 US 20'
-  - '[376ms] 🇺🇸 US 21'
-  - '[485ms] 🇺🇸 US 28'
-  - '[495ms] 🇩🇪 德国-法兰克福-1'
-  - '[498ms] 🇧🇷 巴西-圣保罗-2'
-  - '[498ms] 🇩🇪 德国-法兰克福-2'
-  - '[511ms] 🇧🇷 巴西-圣保罗-1'
-  - '[511ms] 🇳🇱 NL 20'
-  - '[518ms] 🇵🇱 PL 55'
-  - '[522ms] 🇩🇪 德国-法兰克福-3'
-  - '[530ms] 🇳🇱 NL 22'
-  - '[534ms] 🇺🇸 US 15'
-  - '[535ms] 🇵🇱 PL 32'
-  - '[548ms] 🇳🇱 NL 21'
-  - '[548ms] 🇳🇱 NL 19'
-  - '[549ms] 🇩🇪 DE 44'
-  - '[564ms] 🇵🇱 PL 31'
-  - '[569ms] 🇵🇱 PL 30'
-  - '[582ms] 🇵🇱 PL 5'
-  - '[584ms] 🇵🇱 PL 2'
-  - '[584ms] 🇵🇱 PL 3'
-  - '[604ms] BY 2'
-  - '[605ms] EE 5'
-  - '[607ms] 🇵🇱 PL 6'
-  - '[610ms] 🇩🇪 DE 17'
-  - '[616ms] BY'
-  - '[630ms] 🇫🇷 FR 44'
-  - '[643ms] 🇵🇱 PL 7'
-  - '[648ms] 🇵🇱 PL 16'
-  - '[652ms] 8443-1N'
-  - '[658ms] 🇩🇪 DE 74'
-  - '[663ms] 🇩🇪 DE 63'
-  - '[671ms] FI 3'
-  - '[675ms] 🇳🇱 NL 5'
-  - '[697ms] SE 4'
-  - '[747ms] 🇫🇷 FR 2'
-  - '[819ms] 🇸🇬 SG 28'
-  - '[820ms] FI'
-  - '[829ms] 🇸🇬 SG 32'
-  - '[847ms] 🇩🇪 DE 51'
-  - '[857ms] 🇵🇱 PL 8'
-  - '[859ms] 🇵🇱 PL 9'
-  - '[873ms] 🇩🇪 DE 67'
-  - '[877ms] ID 2'
-  - '[883ms] FI 2'
-  - '[898ms] 🇳🇱 NL 38'
-  - '[919ms] 150.95.109.109 2086'
-  - '[937ms] 🇪🇸 ES 15'
-  - '[941ms] ALIREWA-424'
-  - '[966ms] 🇫🇷 FR 55'
-  - '[967ms] 🇺🇸 US 29'
-  - '[1113ms] 🇳🇱 NL 30'
-  - '[1146ms] ZA 2'
-  - '[1160ms] ZA'
-  - '[1176ms] ZA 8'
-  - '[1184ms] ZA 6'
-  - '[1550ms] 🇩🇪 DE 57'
-  - '[1683ms] ALIREWA-590'
-  - '[1932ms] 🇫🇷 FR 3'
-  - '[2158ms] 🇸🇬 SG 2'
-  - '[2196ms] 🇸🇬 SG 10'
-  - '[2435ms] 🇯🇵 JP 9'
-  - '[2499ms] 🇸🇬 SG 33'
-  - 🇸🇬 SG
-  - 🇬🇧 GB 6
-  - 🇸🇬 SG 7
-  - 🇸🇬 SG 8
-  - 🇸🇬 SG 9
+  - '[108ms] 🇺🇸 美国-紐華克-1'
+  - '[144ms] 🇯🇵 JP 14'
+  - '[219ms] 🇨🇦 CA 6'
+  - '[253ms] 🇺🇸 US 10'
+  - '[263ms] ALIREWA-576'
+  - '[265ms] 🇺🇸 US 6'
+  - '[284ms] 🇺🇸 US 11'
+  - '[318ms] 🇺🇸 US 15'
+  - '[330ms] 57.129.131.200 4443'
+  - '[492ms] 🇩🇪 德国-法兰克福-1'
+  - '[494ms] 🇩🇪 德国-法兰克福-2'
+  - '[504ms] 🇧🇷 巴西-圣保罗-1'
+  - '[506ms] 🇧🇷 巴西-圣保罗-2'
+  - '[507ms] 🇩🇪 德国-法兰克福-3'
+  - '[510ms] 🇳🇱 NL 18'
+  - '[510ms] 🇩🇪 DE 50'
+  - '[522ms] 🇩🇪 DE 21'
+  - '[539ms] 🇳🇱 NL 17'
+  - '[552ms] 🇳🇱 NL 16'
+  - '[572ms] 🇵🇱 PL 5'
+  - '[574ms] 🇵🇱 PL 2'
+  - '[582ms] 🇵🇱 PL 21'
+  - '[582ms] 🇵🇱 PL 24'
+  - '[584ms] 🇵🇱 PL 23'
+  - '[584ms] 🇵🇱 PL 6'
+  - '[589ms] BY'
+  - '[590ms] 🇳🇱 NL 19'
+  - '[599ms] 🇫🇷 FR 31'
+  - '[604ms] 🇵🇱 PL 15'
+  - '[607ms] 🇵🇱 PL 4'
+  - '[612ms] 🇩🇪 DE 77'
+  - '[614ms] FI 26'
+  - '[615ms] 🇵🇱 PL 7'
+  - '[616ms] BY 2'
+  - '[619ms] 🇩🇪 DE 76'
+  - '[620ms] 8443-1N'
+  - '[631ms] 🇩🇪 DE 67'
+  - '[633ms] EE 4'
+  - '[658ms] 🇳🇱 NL 5'
+  - '[681ms] SE 21'
+  - '[690ms] 🇫🇷 FR 2'
+  - '[743ms] 🇵🇱 PL 9'
+  - '[774ms] 🇵🇱 PL 8'
+  - '[777ms] FI 2'
+  - '[799ms] 🇸🇬 SG 24'
+  - '[801ms] 🇬🇧 GB 6'
+  - '[830ms] ALIREWA-424'
+  - '[833ms] 🇩🇪 DE 57'
+  - '[853ms] FI 3'
+  - '[914ms] 🇳🇱 NL 36'
+  - '[928ms] 150.95.109.109 2086'
+  - '[933ms] 🇩🇪 DE 70'
+  - '[935ms] 🇫🇷 FR 54'
+  - '[946ms] 🇪🇸 ES 14'
+  - '[1100ms] 🇳🇱 NL 27'
+  - '[1126ms] ZA 2'
+  - '[1136ms] ZA 3'
+  - '[1148ms] ZA 4'
+  - '[1295ms] 🇺🇸 US 14'
+  - '[1473ms] 129.159.156.109 50160'
+  - '[1548ms] 🇩🇪 DE 62'
+  - '[1873ms] 🇸🇬 SG'
+  - '[1932ms] 🇸🇬 SG 25'
+  - '[2038ms] 🇸🇬 SG 4'
+  - '[2431ms] 🇺🇸 US 13'
+  - ALIREWA-590
+  - 🇺🇸 US 25
+  - DECOY222 U-9A9A-6FC6
 - name: 自动测速
   type: url-test
   proxies:
-  - '[99ms] 🇺🇸 美国-紐華克-1'
-  - '[210ms] 🇨🇦 CA 9'
-  - '[228ms] 🇺🇸 US 16'
-  - '[241ms] 🇺🇸 US 6'
-  - '[246ms] ALIREWA-576'
-  - '[260ms] 🇺🇸 US 10'
-  - '[329ms] 57.129.131.200 4443'
-  - '[330ms] 🇺🇸 US 20'
-  - '[376ms] 🇺🇸 US 21'
-  - '[485ms] 🇺🇸 US 28'
-  - '[495ms] 🇩🇪 德国-法兰克福-1'
-  - '[498ms] 🇧🇷 巴西-圣保罗-2'
-  - '[498ms] 🇩🇪 德国-法兰克福-2'
-  - '[511ms] 🇧🇷 巴西-圣保罗-1'
-  - '[511ms] 🇳🇱 NL 20'
-  - '[518ms] 🇵🇱 PL 55'
-  - '[522ms] 🇩🇪 德国-法兰克福-3'
-  - '[530ms] 🇳🇱 NL 22'
-  - '[534ms] 🇺🇸 US 15'
-  - '[535ms] 🇵🇱 PL 32'
-  - '[548ms] 🇳🇱 NL 21'
-  - '[548ms] 🇳🇱 NL 19'
-  - '[549ms] 🇩🇪 DE 44'
-  - '[564ms] 🇵🇱 PL 31'
-  - '[569ms] 🇵🇱 PL 30'
-  - '[582ms] 🇵🇱 PL 5'
-  - '[584ms] 🇵🇱 PL 2'
-  - '[584ms] 🇵🇱 PL 3'
-  - '[604ms] BY 2'
-  - '[605ms] EE 5'
-  - '[607ms] 🇵🇱 PL 6'
-  - '[610ms] 🇩🇪 DE 17'
-  - '[616ms] BY'
-  - '[630ms] 🇫🇷 FR 44'
-  - '[643ms] 🇵🇱 PL 7'
-  - '[648ms] 🇵🇱 PL 16'
-  - '[652ms] 8443-1N'
-  - '[658ms] 🇩🇪 DE 74'
-  - '[663ms] 🇩🇪 DE 63'
-  - '[671ms] FI 3'
-  - '[675ms] 🇳🇱 NL 5'
-  - '[697ms] SE 4'
-  - '[747ms] 🇫🇷 FR 2'
-  - '[819ms] 🇸🇬 SG 28'
-  - '[820ms] FI'
-  - '[829ms] 🇸🇬 SG 32'
-  - '[847ms] 🇩🇪 DE 51'
-  - '[857ms] 🇵🇱 PL 8'
-  - '[859ms] 🇵🇱 PL 9'
-  - '[873ms] 🇩🇪 DE 67'
-  - '[877ms] ID 2'
-  - '[883ms] FI 2'
-  - '[898ms] 🇳🇱 NL 38'
-  - '[919ms] 150.95.109.109 2086'
-  - '[937ms] 🇪🇸 ES 15'
-  - '[941ms] ALIREWA-424'
-  - '[966ms] 🇫🇷 FR 55'
-  - '[967ms] 🇺🇸 US 29'
-  - '[1113ms] 🇳🇱 NL 30'
-  - '[1146ms] ZA 2'
-  - '[1160ms] ZA'
-  - '[1176ms] ZA 8'
-  - '[1184ms] ZA 6'
-  - '[1550ms] 🇩🇪 DE 57'
-  - '[1683ms] ALIREWA-590'
-  - '[1932ms] 🇫🇷 FR 3'
-  - '[2158ms] 🇸🇬 SG 2'
-  - '[2196ms] 🇸🇬 SG 10'
-  - '[2435ms] 🇯🇵 JP 9'
-  - '[2499ms] 🇸🇬 SG 33'
-  - 🇸🇬 SG
-  - 🇬🇧 GB 6
-  - 🇸🇬 SG 7
-  - 🇸🇬 SG 8
-  - 🇸🇬 SG 9
+  - '[108ms] 🇺🇸 美国-紐華克-1'
+  - '[144ms] 🇯🇵 JP 14'
+  - '[219ms] 🇨🇦 CA 6'
+  - '[253ms] 🇺🇸 US 10'
+  - '[263ms] ALIREWA-576'
+  - '[265ms] 🇺🇸 US 6'
+  - '[284ms] 🇺🇸 US 11'
+  - '[318ms] 🇺🇸 US 15'
+  - '[330ms] 57.129.131.200 4443'
+  - '[492ms] 🇩🇪 德国-法兰克福-1'
+  - '[494ms] 🇩🇪 德国-法兰克福-2'
+  - '[504ms] 🇧🇷 巴西-圣保罗-1'
+  - '[506ms] 🇧🇷 巴西-圣保罗-2'
+  - '[507ms] 🇩🇪 德国-法兰克福-3'
+  - '[510ms] 🇳🇱 NL 18'
+  - '[510ms] 🇩🇪 DE 50'
+  - '[522ms] 🇩🇪 DE 21'
+  - '[539ms] 🇳🇱 NL 17'
+  - '[552ms] 🇳🇱 NL 16'
+  - '[572ms] 🇵🇱 PL 5'
+  - '[574ms] 🇵🇱 PL 2'
+  - '[582ms] 🇵🇱 PL 21'
+  - '[582ms] 🇵🇱 PL 24'
+  - '[584ms] 🇵🇱 PL 23'
+  - '[584ms] 🇵🇱 PL 6'
+  - '[589ms] BY'
+  - '[590ms] 🇳🇱 NL 19'
+  - '[599ms] 🇫🇷 FR 31'
+  - '[604ms] 🇵🇱 PL 15'
+  - '[607ms] 🇵🇱 PL 4'
+  - '[612ms] 🇩🇪 DE 77'
+  - '[614ms] FI 26'
+  - '[615ms] 🇵🇱 PL 7'
+  - '[616ms] BY 2'
+  - '[619ms] 🇩🇪 DE 76'
+  - '[620ms] 8443-1N'
+  - '[631ms] 🇩🇪 DE 67'
+  - '[633ms] EE 4'
+  - '[658ms] 🇳🇱 NL 5'
+  - '[681ms] SE 21'
+  - '[690ms] 🇫🇷 FR 2'
+  - '[743ms] 🇵🇱 PL 9'
+  - '[774ms] 🇵🇱 PL 8'
+  - '[777ms] FI 2'
+  - '[799ms] 🇸🇬 SG 24'
+  - '[801ms] 🇬🇧 GB 6'
+  - '[830ms] ALIREWA-424'
+  - '[833ms] 🇩🇪 DE 57'
+  - '[853ms] FI 3'
+  - '[914ms] 🇳🇱 NL 36'
+  - '[928ms] 150.95.109.109 2086'
+  - '[933ms] 🇩🇪 DE 70'
+  - '[935ms] 🇫🇷 FR 54'
+  - '[946ms] 🇪🇸 ES 14'
+  - '[1100ms] 🇳🇱 NL 27'
+  - '[1126ms] ZA 2'
+  - '[1136ms] ZA 3'
+  - '[1148ms] ZA 4'
+  - '[1295ms] 🇺🇸 US 14'
+  - '[1473ms] 129.159.156.109 50160'
+  - '[1548ms] 🇩🇪 DE 62'
+  - '[1873ms] 🇸🇬 SG'
+  - '[1932ms] 🇸🇬 SG 25'
+  - '[2038ms] 🇸🇬 SG 4'
+  - '[2431ms] 🇺🇸 US 13'
+  - ALIREWA-590
+  - 🇺🇸 US 25
+  - DECOY222 U-9A9A-6FC6
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
