@@ -47,6 +47,44 @@ KNOWN_TYPES = {
 }
 
 
+def _mlkem_key_ok(raw):
+    if len(raw) == 32:  # X25519 public key
+        return True
+    if len(raw) != 1184:  # ML-KEM-768 encapsulation key: 3 * 384-byte polynomials + 32-byte seed
+        return False
+    for poly in range(3):
+        chunk = raw[poly * 384:(poly + 1) * 384]
+        for i in range(0, 384, 3):
+            b0, b1, b2 = chunk[i], chunk[i + 1], chunk[i + 2]
+            # 12-bit coefficients packed little-endian must be < q (3329), otherwise mihomo
+            # refuses to load the whole config ("mlkem: invalid polynomial encoding")
+            if (b0 | ((b1 & 0x0F) << 8)) >= 3329 or ((b1 >> 4) | (b2 << 4)) >= 3329:
+                return False
+    return True
+
+
+def _encryption_ok(encryption):
+    if encryption in ("", None, "none"):
+        return True
+    parts = str(encryption).strip().split(".")
+    if (len(parts) < 4 or parts[0] != "mlkem768x25519plus"
+            or parts[1] not in ("native", "xorpub", "random")
+            or parts[2] not in ("1rtt", "0rtt")):
+        return False
+    for key in parts[3:]:
+        if len(key) < 20:  # padding component
+            continue
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", key):
+            return False
+        try:
+            raw = base64.urlsafe_b64decode(key + "=" * (-len(key) % 4))
+        except Exception:
+            return False
+        if not _mlkem_key_ok(raw):
+            return False
+    return True
+
+
 def unsafe_reason(proxy):
     if not isinstance(proxy, dict):
         return "not-a-dict"
@@ -61,6 +99,8 @@ def unsafe_reason(proxy):
             return "bad-port"
     except (TypeError, ValueError):
         return "bad-port"
+    if not _encryption_ok(proxy.get("encryption", "")):
+        return "bad-vless-encryption"
     ptype = str(proxy.get("type", "")).strip().lower()
     if ptype not in KNOWN_TYPES:
         return "unknown-type"

@@ -3,6 +3,7 @@
 # @Author  : wzdnzd
 # @Time    : 2022-07-15
 
+import base64
 import itertools
 import json
 import os
@@ -33,30 +34,117 @@ DOWNLOAD_URL = [
 EXTERNAL_CONTROLLER = "127.0.0.1:9090"
 
 
+def _mihomo_bin() -> str:
+    base = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))
+    try:
+        clash_bin, _ = executable.which_bin()
+    except Exception:
+        return ""
+    binpath = os.path.join(base, "clash", clash_bin)
+    if not os.path.exists(binpath):
+        return ""
+    try:
+        utils.chmod(binpath)
+    except Exception:
+        pass
+    return binpath
+
+
 def generate_config(path: str, proxies: list[dict[str, object]], filename: str) -> list[dict[str, object]]:
     os.makedirs(path, exist_ok=True)
-    external_config = filter_proxies(proxies)
-    config = {
-        "mixed-port": 7890,
-        "external-controller": EXTERNAL_CONTROLLER,
-        "mode": "Rule",
-        "log-level": "silent",
-    }
+    cfg_path = os.path.join(path, filename)
+    binpath = _mihomo_bin()
+    candidates = list(proxies)
+    items: list[dict[str, object]] = []
+    # Preflight with `mihomo -t`: a single unparsable proxy makes mihomo exit at startup
+    # and silently turns the whole batch into 0 alive nodes, so drop offenders and retry.
+    for _ in range(30):
+        config = {
+            "mixed-port": 7890,
+            "external-controller": EXTERNAL_CONTROLLER,
+            "mode": "Rule",
+            "log-level": "silent",
+        }
+        config.update(filter_proxies(candidates))
+        with open(cfg_path, "w+", encoding="utf8") as f:
+            # avoid mihomo error: invalid REALITY short ID see: https://github.com/MetaCubeX/mihomo/blob/Meta/adapter/outbound/reality.go#L35
+            yaml.add_representer(QuotedStr, quoted_scalar)
 
-    config.update(external_config)
-    with open(os.path.join(path, filename), "w+", encoding="utf8") as f:
-        # avoid mihomo error: invalid REALITY short ID see: https://github.com/MetaCubeX/mihomo/blob/Meta/adapter/outbound/reality.go#L35
-        yaml.add_representer(QuotedStr, quoted_scalar)
+            # write to file
+            yaml.dump(config, f, allow_unicode=True)
 
-        # write to file
-        yaml.dump(config, f, allow_unicode=True)
+        items = config.get("proxies", [])
+        if not binpath or not items:
+            break
+        try:
+            ok, output = utils.cmd([binpath, "-t", "-f", cfg_path, "-d", path], True)
+        except Exception as e:
+            logger.error(f"mihomo preflight check error: {e}")
+            break
+        if ok:
+            break
+        matched = re.search(r"proxy (\d+):", output)
+        if not matched:
+            tail = " | ".join(output.strip().splitlines()[-3:])
+            logger.error(f"mihomo preflight failed: {tail}")
+            break
+        index = int(matched.group(1))
+        if not 0 <= index < len(items):
+            break
+        dropped = items[index]
+        reason = output.strip().splitlines()[-1] if output.strip() else ""
+        logger.warning(f"mihomo preflight dropped proxy[{index}] {dropped.get('name', '')}: {reason[-160:]}")
+        candidates = items[:index] + items[index + 1 :]
 
-    return config.get("proxies", [])
+    return items
+
+
+def _mlkem_key_ok(raw: bytes) -> bool:
+    if len(raw) == 32:  # X25519 public key
+        return True
+    if len(raw) != 1184:  # ML-KEM-768 encapsulation key: 3 polynomials (384 bytes each) + 32-byte seed
+        return False
+    for poly in range(3):
+        chunk = raw[poly * 384 : (poly + 1) * 384]
+        for i in range(0, 384, 3):
+            b0, b1, b2 = chunk[i], chunk[i + 1], chunk[i + 2]
+            # 12-bit coefficients are packed little-endian and must be smaller than q = 3329
+            if (b0 | ((b1 & 0x0F) << 8)) >= 3329 or ((b1 >> 4) | (b2 << 4)) >= 3329:
+                return False
+    return True
+
+
+def _encryption_ok(encryption: object) -> bool:
+    """Accept empty/none or a mlkem768x25519plus string whose keys mihomo can actually load."""
+    if encryption in ("", None, "none"):
+        return True
+    parts = str(encryption).strip().split(".")
+    if (
+        len(parts) < 4
+        or parts[0] != "mlkem768x25519plus"
+        or parts[1] not in ("native", "xorpub", "random")
+        or parts[2] not in ("1rtt", "0rtt")
+    ):
+        return False
+    for key in parts[3:]:
+        if len(key) < 20:  # padding component
+            continue
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", key):
+            return False
+        try:
+            raw = base64.urlsafe_b64decode(key + "=" * (-len(key) % 4))
+        except Exception:
+            return False
+        if not _mlkem_key_ok(raw):
+            return False
+    return True
 
 
 def _mihomo_safe(item: dict[str, object]) -> bool:
-    # verify() already validates protocol fields, including VLESS encryption
-    # (mlkem768x25519plus...), which the bundled mihomo (v1.19.x) supports.
+    # verify() only checks the size of VLESS-encryption keys; also validate the
+    # ML-KEM encoding, which mihomo rejects at parse time ("invalid polynomial encoding").
+    if not _encryption_ok(item.get("encryption", "")):
+        return False
     try:
         return verify(item)
     except Exception:
