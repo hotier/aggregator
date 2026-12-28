@@ -162,9 +162,17 @@ def exists(tasks: list[TaskConfig], task: TaskConfig) -> bool:
         if left:
             if left == right:
                 found = True
-        else:
-            if task.domain == item.domain and task.index == item.index:
-                found = True
+        elif (
+            not right
+            and task.domain == item.domain
+            and task.index == item.index
+            and sorted(task.nodes.uris) == sorted(item.nodes.uris)
+            and task.nodes.proxies == item.nodes.proxies
+        ):
+            # node-only tasks (e.g. "crawled-nodes", domain="" and index=-1) used to be
+            # merged into any earlier task with the same (empty) domain/index, which
+            # silently dropped all crawled nodes whenever another site existed.
+            found = True
 
         if found:
             if not item.rename:
