@@ -7,27 +7,21 @@
 
 ## 📡 订阅链接（每日自动更新）
 
-本仓库的 GitHub Actions 每天自动爬取公开节点、验证存活、按实测延迟排序后发布到 Gist（secret gist，仅凭链接访问）。链接一行一个，可直接复制。
+本仓库的 GitHub Actions 每天自动爬取公开节点、验证存活、按实测延迟排序后发布到 Gist（secret gist，仅凭链接访问）。
 
-**Clash / mihomo**
+**Clash / mihomo**（第一行直连，第二行国内镜像 gh-proxy）
 
-直连：
-
+```text
 https://gist.githubusercontent.com/hotier/b58804959e94576ebe012333988290d1/raw/clash.yaml
-
-国内镜像（gh-proxy）：
-
 https://gh-proxy.com/https://gist.githubusercontent.com/hotier/b58804959e94576ebe012333988290d1/raw/clash.yaml
+```
 
-**V2Ray / 通用（base64）**
+**V2Ray / 通用（base64）**（第一行直连，第二行国内镜像 gh-proxy）
 
-直连：
-
+```text
 https://gist.githubusercontent.com/hotier/b58804959e94576ebe012333988290d1/raw/v2ray.txt
-
-国内镜像（gh-proxy）：
-
 https://gh-proxy.com/https://gist.githubusercontent.com/hotier/b58804959e94576ebe012333988290d1/raw/v2ray.txt
+```
 
 - Clash 订阅已按实测延迟升序排列，包含 `手动选择`（默认指向 `自动测速`）和 `自动测速`（url-test）两个策略组；V2Ray 订阅为同序的 base64 通用格式。
 - `gist.githubusercontent.com` 在国内多数网络下无法直连，请优先使用镜像地址；镜像为第三方公益服务，不保证长期稳定。
